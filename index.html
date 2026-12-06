@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-  <head>
+  <head> 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
@@ -31,23 +31,14 @@
       p, ul, ol{ margin:0; padding:0; }
       ul, ol{ list-style:none; }
       :root{
-        --bg:#080c11;
-        --bg2:#0b1119;
-        --panel:#0e1620;
-        --panel2:#111c29;
-        --line:#1e2c3d;
-        --line-soft:#16222f;
-        --ink:#e8eef4;
-        --ink-dim:#a9b8c6;
-        --ink-faint:#8599ad;
-        --diamond:#8fd8ef;
-        --diamond-deep:#3fa8c9;
-        --amber:#eec27a;
-        --coral:#ff8a66;
-        --green:#7fd6a4;
-        --mono:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-        --sans:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-        --serif:"IBM Plex Serif", Georgia, serif;
+		--bg:#080c11; --bg2:#0b1119; --panel:#0e1620; --panel2:#111c29; 
+		--line:#1e2c3d; --line-soft:#16222f; --ink:#e8eef4; 
+		--ink-dim:#a9b8c6; --ink-faint:#8599ad; --diamond:#8fd8ef; 
+		--diamond-deep:#3fa8c9; --amber:#eec27a; --coral:#ff8a66; 
+		--green:#7fd6a4; --mono:"IBM Plex Mono", ui-monospace, 
+		SFMono-Regular, Menlo, monospace; --sans:"IBM Plex Sans", 
+		system-ui, -apple-system, "Segoe UI", sans-serif; --serif:"IBM 
+		Plex Serif", Georgia, serif;
       }
       html{ scroll-behavior:smooth; }
       body{
@@ -337,9 +328,9 @@
         </h1>
         <p class="lede">
           GWM takes a <strong>real recorded earthquake ground motion</strong> and adjusts it — one small
-          wavelet at a time — until its <strong>response spectrum matches a target design spectrum</strong>
-          and its power conforms as well. The result is a design-ready motion that still looks, feels, and
-          behaves like the earthquake it started from, not a synthetic fabrication.
+          wavelet at a time — until its <strong>response spectrum matches a target design spectrum</strong>. 
+          The result is a design-ready motion that still looks, feels, and
+          behaves like the earthquake it started from.
         </p>
         <ul class="hero-meta">
           <li>
@@ -460,10 +451,10 @@
         <p class="sec-intro">
           Seismic design and safety analysis need ground motions whose response spectra match a prescribed
           target — but analysts would rather start from <strong>real recordings</strong>, chosen for the
-          magnitude, distance, site, and character a scenario calls for. GWM bridges the two: it reshapes
+          magnitude, distance, site, and characteristics a scenario calls for. GWM bridges the two: it reshapes
           the recording just enough to hit the target, <strong>preserving the seed's original
           characteristics as much as possible</strong> — its phasing, duration, energy build-up, and
-          nonstationary character survive the match.
+          nonstationary characteristics largely survive the match.
         </p>
 
         <div class="split">
@@ -483,7 +474,7 @@
               (RVT) methods.
             </p>
             <p>
-              It was built for scale: the original research need was to match <strong>thousands of seed
+              GWM was built for scale: the original research need was to match <strong>thousands of seed
               records</strong>. A worked set of examples — a dozen
               target spectra, near-field records included — was presented at the
               <strong>DOE–NRC Natural Phenomena Hazards Workshop in September 2026</strong>
@@ -504,14 +495,14 @@
                 <dt>Matches</dt>
                 <dd>
                   One or multiple
-                  <span>target response spectra</span>
+                  <span>target response spectra</span> in batch mode (unlike NUREG-0800 Standard Review Plan (SRP) Section 3.7.1 Approach 1)
                 </dd>
               </div>
               <div class="row">
                 <dt>Power</dt>
                 <dd>
-                  RS / PSD parity
-                  <span>via the two-step RPP workflow</span>
+                  RS / PSD parity (RPP)
+                  <span>via the two-step workflow</span>
                 </dd>
               </div>
               <div class="row">
@@ -532,7 +523,7 @@
                 <dt>Engine</dt>
                 <dd>
                   Python
-                  <span>with compiled Fortran kernels</span>
+                  <span>with compiled Fortran modules</span>
                 </dd>
               </div>
             </dl>
@@ -542,9 +533,9 @@
         <div class="usecases">
           <div class="usecase">
             <p class="uc-tag">Use case A</p>
-            <h3>Spectrum matching that keeps the seed's character</h3>
+            <h3>Spectrum matching that keeps the seed's characteristics</h3>
             <p>
-              Pick a recorded motion because it has exactly the traits your analysis needs — then let GWM
+              Pick a recorded motion because it has the traits your analysis needs — then let GWM
               bring its spectrum onto the target while disturbing those traits as little as possible.
             </p>
             <p>Best when the seed was selected deliberately, and you intend to keep what you selected it for.</p>
@@ -556,7 +547,7 @@
               Step one rebuilds the seed's Fourier amplitude spectrum from a PSD compatible with the
               design spectrum; step two applies GWM to finish the spectrum match.
             </p>
-            <p>The motion is then adequate in both response spectrum and power — the basis for comparing time-history results with spectrum and RVT-based analyses.</p>
+            <p>The motion is then adequate in both response spectrum and power — the basis for comparing time-history results with response spectrum and RVT-based analyses.</p>
           </div>
         </div>
       </section>
@@ -568,8 +559,7 @@
           <h2>How the greedy matching works</h2>
         </div>
         <p class="sec-intro">
-          “Greedy” is the whole idea: never solve for everything at once. At every step, take the
-          <strong>single best correction available right now</strong>, apply it, and look again.
+			“Greedy” is the whole idea: no optimization problem is solved at any step. At every step, find the largest misfit, take the <strong>single best correction available right now</strong>, apply it, and look again.
         </p>
 
         <ol class="steps">
@@ -637,7 +627,7 @@ stop when within tolerance ✓</p>
           changes the seed record to get there</strong> — it reaches the response-spectrum match through
           minimal modification, and that restraint is exactly what makes the two-step workflow possible:
           step one sets the power, GWM's light touch in step two completes the spectrum match without
-          disturbing it, and the motion that comes out is the finished product — a
+          disturbing it, and the motion that comes out is a
           <strong>power-conforming, spectrum-matched motion</strong>. The supporting
           advantages below — efficiency, batch speed, and spectrum-and-power conformance together — all
           follow from that one.
@@ -659,7 +649,7 @@ stop when within tolerance ✓</p>
               GWM achieves the response-spectrum match while changing the seed record
               <strong>as little as possible</strong> — small, localized wavelet corrections instead of a
               wholesale reshaping. The seed's phasing, duration, energy build-up, and nonstationary
-              character survive essentially intact, so the matched motion still behaves like the real
+              characteristics survive essentially intact, so the matched motion still behaves like the real
               earthquake it started from. That restraint is what the two-step approach depends on:
               step one sets the power from a PSD compatible with the design spectrum, and GWM's
               light touch in step two completes the spectrum match without undoing that power
@@ -667,10 +657,12 @@ stop when within tolerance ✓</p>
             </p>
             <p class="conv">
               Approaches that reshape the record more aggressively can reach the same spectrum
-              target, but at the cost of the seed's original character — and when the spectrum step
-              reworks a record that heavily, it undoes the power conformance the first step
-              established, so the two steps work against each other instead of completing a single
-              motion.
+              target, but at the cost of the seed's original characteristics — and when the spectrum step
+              reworks a record so heavily, it undoes the power conformance the first step
+              established, so the two steps work against each other. 
+              SRP Section 3.7.1 recognizes the underlying problem: the tighter the
+              spectrum match, the more wildly the power fluctuates — fluctuations that
+              can lead to unconservative results.
             </p>
           </div>
 
@@ -683,7 +675,7 @@ stop when within tolerance ✓</p>
               At each step the greedy algorithm attacks the
               <strong>largest spectrum misfit first</strong>, with a single wavelet aimed at that
               period band. It converges with relatively few, surgical adjustments — instead of
-              re-solving the whole record over and over.
+              reworking the whole record over and over.
             </p>
             <p class="conv">
               Global adjustments tend to disturb the entire record at once, so fixing one period
@@ -718,11 +710,11 @@ stop when within tolerance ✓</p>
               <strong>both the response spectrum (RS) and the power spectral density (PSD)</strong>
               into conformance — and it is the minimal modification above that lets the two steps
               work together, so a matched motion is adequate in spectrum and power. That is the
-              basis for comparing time-history results with spectrum and RVT analyses.
+              basis for comparing time-history results with response spectrum and RVT analyses.
             </p>
             <p class="conv">
-              Single-target matching typically addresses the response spectrum alone; power
-              sufficiency is handled separately, if it is checked at all.
+              Conventional matching typically addresses the response spectrum alone; power
+              sufficiency is handled separately, often by trial and error, if checked at all.
             </p>
           </div>
         </div>
@@ -755,7 +747,7 @@ stop when within tolerance ✓</p>
               </a>
             </p>
             <p class="techline">
-              <b>Runs on</b> Python 3.12 · PyQt5 GUI · Fortran kernels (mingw64)<br />
+              <b>Runs on</b> Python 3.12+ · PyQt5 GUI · Fortran kernels (mingw64)<br />
               <b>Batch</b>&nbsp;&nbsp;&nbsp; auto-match mode, sequential or parallel
             </p>
           </div>
@@ -769,11 +761,10 @@ stop when within tolerance ✓</p>
               <a class="doi" style="font-family:var(--mono); font-size:13.5px;"
                  href="https://doi.org/10.1016/j.nucengdes.2023.112384"
                  target="_blank" rel="noopener noreferrer">doi.org/10.1016/j.nucengdes.2023.112384</a>
-              &nbsp;·&nbsp; NRC ADAMS ML23139A173
+              &nbsp;·&nbsp; NRC ADAMS Accession Number ML23139A173
             </p>
             <p>
-              The two-step spectrum/PSD parity workflow is described in PVP2024-125200; worked examples
-              appear in the September 2026 DOE–NRC workshop presentation, ADAMS ML26286A112.
+              The two-step spectrum/PSD parity workflow is described in PVP2024-125200 (DOI: 10.1115/PVP2024-125200); worked examples appear in the September 2026 DOE–NRC workshop presentation (ML26286A112).
             </p>
           </div>
         </div>
