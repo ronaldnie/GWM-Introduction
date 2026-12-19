@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
+<title>GWM Use Case A Week 2: WUS M6–7 Mid-Bin Spectrum</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#080c11;--bg2:#0b1119;--panel:#0e1620;--panel2:#111c29;--line:#1e2c3d;--line-soft:#16222f;--ink:#e8eef4;--ink-dim:#a9b8c6;--ink-faint:#8599ad;--diamond:#8fd8ef;--diamond-deep:#3fa8c9;--amber:#eec27a;--coral:#ff8a66;--green:#7fd6a4;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif}
+html{scroll-behavior:smooth}
+body{margin:0;background:#080c11;color:#e8eef4;color-scheme:dark;forced-color-adjust:none;font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--diamond-deep);color:#04121a}
+a{color:var(--diamond)}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(rgba(143,216,239,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(143,216,239,.045) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(to bottom,black 0%,transparent 640px);-webkit-mask-image:linear-gradient(to bottom,black 0%,transparent 640px)}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 22px 64px}
+header.hero{padding:64px 0 10px;position:relative;overflow:hidden}
+.hero-wave{position:absolute;left:0;right:0;top:6px;height:150px;opacity:.16;pointer-events:none;width:100%}
+.brand{display:flex;align-items:center;gap:14px}
+.brand .bname{font-family:var(--mono);font-size:13px;letter-spacing:.22em;color:var(--ink-dim);text-transform:uppercase;margin:0}
+.brand .bsub{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--ink-faint);margin:0}
+h1{font-size:clamp(40px,6.4vw,76px);line-height:1.0;letter-spacing:-.015em;font-weight:700;margin:32px 0 8px;max-width:16ch}
+h1 .thin{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:.5em;color:var(--diamond);margin-top:12px}
+.lede{font-size:clamp(18px,2.3vw,22px);line-height:1.55;color:var(--ink-dim);max-width:64ch;margin:20px 0 0}
+.lede strong{color:var(--ink)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin:26px 0 0;padding:0;list-style:none;font-family:var(--mono);font-size:13px;color:var(--ink-faint)}
+.hero-meta b{color:var(--ink-dim);font-weight:500}
+.hero-meta a{text-decoration:none;border-bottom:1px dotted var(--diamond-deep)}
+.authors{margin-top:34px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:10px;padding:20px 24px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.authors .k{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin:0 0 8px}
+.authors p{margin:0;color:var(--ink-dim);font-size:16px}
+.authors strong{color:var(--ink)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+nav.toc a{font-family:var(--mono);font-size:12.5px;text-decoration:none;border:1px solid var(--line);background:#16222f;color:var(--ink-dim);border-radius:7px;padding:8px 13px}
+nav.toc a:hover{border-color:var(--diamond-deep);color:#fff}
+p{color:var(--ink-dim);max-width:78ch}
+p strong,li strong{color:var(--ink)}
+h2{font-size:clamp(28px,4vw,38px);line-height:1.12;letter-spacing:-.015em;font-weight:700;margin:72px 0 18px;border-top:1px solid var(--line);padding-top:24px;color:var(--ink)}
+ol,ul{color:var(--ink-dim);max-width:78ch;padding-left:1.4em}
+li{margin:.55em 0}
+figure{margin:26px 0;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:10px;padding:18px;box-shadow:0 18px 44px rgba(0,0,0,.35);content-visibility:auto;contain-intrinsic-size:auto 780px}
+figure img{width:100%;max-width:100%;height:auto;aspect-ratio:1895/1588;display:block;margin:0 auto;background:#fff;border-radius:6px}
+figcaption{font-size:14px;color:var(--ink-faint);margin-top:12px;line-height:1.55}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:22px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line-soft);padding:9px 12px;text-align:left;white-space:nowrap;color:var(--ink-dim)}
+th{background:rgba(0,0,0,.28);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)}
+td:first-child{color:var(--ink)}
+code{font-family:var(--mono);font-size:.86em;background:#182635;border:1px solid var(--line-soft);padding:1px 6px;border-radius:4px;color:var(--diamond)}
+.agg{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--diamond-deep);border-radius:8px;padding:14px 18px;color:var(--ink-dim)}
+footer{margin-top:72px;font-size:14.5px;color:var(--ink-faint);border-top:1px solid var(--line);padding-top:22px;max-width:none}
+@media(max-width:700px){body{font-size:16px}.wrap{padding:0 16px 48px}header.hero{padding-top:40px}figure{padding:10px;contain-intrinsic-size:auto 340px}}
+math{font-size:1em;color:inherit;font-family:"STIX Two Math","Cambria Math",serif}strong math{color:var(--ink)}.note{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:8px;padding:14px 18px}figcaption math,td math,th math{white-space:nowrap}
+</style>
+</head>
+<body><div class="grid-bg"></div><div class="wrap">
+<header class="hero"><div class="brand"><div><p class="bname">Greedy Wavelet Method</p><p class="bsub">Use case A · Week 2</p></div></div>
+<h1>GWM Use Case A Week 2<span class="thin">WUS M6–7 mid-bin spectrum</span></h1>
+<p class="lede">The same use-case-A test as the RG 1.60 page, with a western-U.S. Appendix B target shape and matching extended to 100 Hz.</p>
+<div class="authors"><p class="k">Authorship</p><p><strong>Work by Jiro Muse, guided and reviewed by Jinsuo Nie.</strong></p></div></header>
+<p>This page tests response-spectrum matching only, <strong><math alttext="R = R(L(S))"><mrow><mi>R</mi><mo>=</mo><mi>R</mi><mo>(</mo><mi>L</mi><mo>(</mo><mi>S</mi><mo>)</mo><mo>)</mo></mrow></math></strong>: a seed motion <math alttext="S"><mrow><mi>S</mi></mrow></math> is linearly scaled to <math alttext="LS"><mrow><mi>LS</mi></mrow></math>, then GWM (Greedy Wavelet Method) applies greedy wavelet corrections to produce <math alttext="R"><mrow><mi>R</mi></mrow></math>. No power-spectral-density (PSD) or power claim is made here.</p>
+<h2>Target and protocol</h2>
+<p>The horizontal target shape is calculated directly from the SRP 3.7.1 Appendix B equation for the western United States (WUS), using the M6–7, 10–50 km bin at its mid-bin values <strong><math alttext="M = 6.5"><mrow><mi>M</mi><mo>=</mo><mn>6.5</mn></mrow></math></strong> and <strong><math alttext="R = 30 km"><mrow><mi>R</mi><mo>=</mo><mn>30</mn><mtext> km</mtext></mrow></math></strong>. The equation gives <math alttext="Sa/PGA"><mrow><mi>Sa</mi><mo>/</mo><mi>PGA</mi></mrow></math>; it is not estimated from a PSD. Following the earlier RG 1.60 protocol, PGA is taken as <strong><math alttext="0.3 g"><mrow><mn>0.3</mn><mtext> g</mtext></mrow></math></strong>, damping 5%, GWM tolerance 5%, SA linear scaling, for-design weighting and ZPA clipping. The one protocol change is the frequency range: <strong><math alttext="0.1-100 Hz"><mrow><mn>0.1</mn><mo>–</mo><mn>100</mn><mtext> Hz</mtext></mrow></math></strong> on a 300-point SRP grid. Peak target <math alttext="Sa"><mrow><mi>Sa</mi></mrow></math> is 0.684 g at 5.13 Hz; <math alttext="Sa"><mrow><mi>Sa</mi></mrow></math> at 100 Hz is about 0.300 g.</p>
+<p>Three sets of ten were run: the ten best spectral-shape-ranked horizontal components from the 86-record library (ranking over 0.1–100 Hz), ten records selected at random before matching (weekend-date seed 20261226, top-10 records excluded), and ten Function B synthetic design motions (random phases, same weekend seed; generation PSD is the Appendix B tabulated WUS PSD for this bin, scaled to PGA 0.3 g — used only to create design seeds, not to define the DRS).</p>
+<p class="note"><strong>Sampling caution.</strong> Several library records have <math alttext="dt = 0.01-0.02 s"><mrow><mi>dt</mi><mo>=</mo><mn>0.01</mn><mo>–</mo><mn>0.02</mn><mtext> s</mtext></mrow></math>, so their Nyquist frequencies, <math alttext="f_N = 1/(2 dt)"><mrow><msub><mi>f</mi><mi>N</mi></msub><mo>=</mo><mn>1</mn><mo>/</mo><mo>(</mo><mn>2</mn><mi>dt</mi><mo>)</mo></mrow></math>, are only 50 or 25 Hz. Matching was still requested to 100 Hz, as directed; above Nyquist the target is essentially the PGA plateau and the result should be read as a PGA-level constraint, not as resolved 50–100 Hz content in those records. For seeds with <math alttext="dt &gt; 0.01 s"><mrow><mi>dt</mi><mo>></mo><mn>0.01</mn><mtext> s</mtext></mrow></math>, whose sampling is not dense enough for a 100 Hz target, future research should explore interpolation to a denser sampling rate that introduces additional high-frequency content in a physically reasonable way, potentially by drawing on the Fourier phase-angle structure that helps determine the time-domain shape of the motion.<br><br>Design motions are synthetic, so their sampling can be chosen. <math alttext="dt = 0.005 s"><mrow><mi>dt</mi><mo>=</mo><mn>0.005</mn><mtext> s</mtext></mrow></math> would put the Nyquist frequency at exactly 100 Hz, the top of the matching band: 100 Hz would sit at the folding frequency with no margin, represented only by alternating +/− samples, so its amplitude and phase are not properly resolved. The design motions therefore used <math alttext="dt = 0.0025 s"><mrow><mi>dt</mi><mo>=</mo><mn>0.0025</mn><mtext> s</mtext></mrow></math>, giving a 200 Hz Nyquist frequency, so the full <math alttext="0.1-100 Hz"><mrow><mn>0.1</mn><mo>–</mo><mn>100</mn><mtext> Hz</mtext></mrow></math> matching band lies in the interior of the resolved range. This is a resolution-margin choice, not a different target.</p>
+<p class="agg"><strong>Overall:</strong> 30/30 met the weighted 5% criterion. Raw maximum misfit median 14.4% (the for-design criterion permits about +15% on the high side); median <math alttext="corr(R,LS)"><mrow><mi>corr</mi><mo>(</mo><mi>R</mi><mo>,</mo><mi>LS</mi><mo>)</mo></mrow></math> 0.938. Seed quality still matters: shape-ranked and design seeds preserve the waveform better than random seeds.</p>
+<h2>Top 10 by spectral-shape similarity</h2><p>These are the most favorable library components for this target shape, not a representative sample.</p>
+<p><strong>Result:</strong> 10/10 converged; wavelets median 64 (39–91); scale median 0.627; raw maximum misfit median 14.2%, worst 14.6%; median <math alttext="corr(R,LS)"><mrow><mi>corr</mi><mo>(</mo><mi>R</mi><mo>,</mo><mi>LS</mi><mo>)</mo></mrow></math> 0.935.</p>
+<div class="tablewrap"><table><tr><th>Case</th><th>Seed</th><th>Rank</th><th><math alttext="dt"><mrow><mi>dt</mi></mrow></math> (s)</th><th>Scale</th><th>Wavelets</th><th>Raw max</th><th><math alttext="corr(R,LS)"><mrow><mi>corr</mi><mo>(</mo><mi>R</mi><mo>,</mo><mi>LS</mi><mo>)</mo></mrow></math></th><th>Peak <math alttext="R"><mrow><mi>R</mi></mrow></math> (g)</th></tr>
+<tr><td>Rank 1</td><td>RSN4228_NIIGATA_NIGH11NS.AT2</td><td>1</td><td>0.005</td><td>0.622</td><td>58</td><td>14.6%</td><td>0.966</td><td>0.263</td></tr>
+<tr><td>Rank 2</td><td>RSN4031_SANSIMEO_36695090.AT2</td><td>2</td><td>0.005</td><td>0.612</td><td>60</td><td>14.6%</td><td>0.949</td><td>0.281</td></tr>
+<tr><td>Rank 3</td><td>RSN139_TABAS_DAY-T1.AT2</td><td>3</td><td>0.02</td><td>0.790</td><td>87</td><td>13.1%</td><td>0.905</td><td>0.296</td></tr>
+<tr><td>Rank 4</td><td>RSN987_NORTHR_CEN245.AT2</td><td>4</td><td>0.01</td><td>0.844</td><td>68</td><td>14.1%</td><td>0.937</td><td>0.280</td></tr>
+<tr><td>Rank 5</td><td>RSN4228_NIIGATA_NIGH11EW.AT2</td><td>5</td><td>0.005</td><td>0.540</td><td>39</td><td>12.0%</td><td>0.948</td><td>0.292</td></tr>
+<tr><td>Rank 6</td><td>RSN3979_SANSIMEO_37737360.AT2</td><td>6</td><td>0.005</td><td>1.978</td><td>86</td><td>14.5%</td><td>0.933</td><td>0.294</td></tr>
+<tr><td>Rank 7</td><td>RSN1082_NORTHR_RO3000.AT2</td><td>7</td><td>0.01</td><td>0.847</td><td>86</td><td>14.2%</td><td>0.941</td><td>0.292</td></tr>
+<tr><td>Rank 8</td><td>RSN4031_SANSIMEO_36695360.AT2</td><td>8</td><td>0.005</td><td>0.632</td><td>53</td><td>14.0%</td><td>0.930</td><td>0.292</td></tr>
+<tr><td>Rank 9</td><td>RSN960_NORTHR_LOS270.AT2</td><td>9</td><td>0.01</td><td>0.585</td><td>41</td><td>14.0%</td><td>0.909</td><td>0.289</td></tr>
+<tr><td>Rank 10</td><td>RSN4207_NIIGATA_NIG017NS.AT2</td><td>10</td><td>0.01</td><td>0.576</td><td>91</td><td>14.4%</td><td>0.933</td><td>0.290</td></tr>
+</table></div>
+<figure><img src="assets/top10-01.png" alt="Rank 1 spectrum and time history" loading="lazy" decoding="async"><figcaption>Rank 1 — RSN4228_NIIGATA_NIGH11NS.AT2. <math alttext="LS"><mrow><mi>LS</mi></mrow></math> amber, <math alttext="R"><mrow><mi>R</mi></mrow></math> teal, target red family.</figcaption></figure>
+<figure><img src="assets/top10-02.png" alt="Rank 2 spectrum and time history" loading="lazy" decoding="async"><figcaption>Rank 2 — RSN4031_SANSIMEO_36695090.AT2. <math alttext="LS"><mrow><mi>LS</mi></mrow></math> amber, <math alttext="R"><mrow><mi>R</mi></mrow></math> teal, target red family.</figcaption></figure>
+<figure><img src="assets/top10-03.png" alt="Rank 3 spectrum and time history" loading="lazy" decoding="async"><figcaption>Rank 3 — RSN139_TABAS_DAY-T1.AT2. <math alttext="LS"><mrow><mi>LS</mi></mrow></math> amber, <math alttext="R"><mrow><mi>R</mi></mrow></math> teal, target red family.</figcaption></figure>
+<figure><img src="assets/top10-04.png" alt="Rank 4 spectrum and time history" loading="lazy" decoding="async"><figcaption>Rank 4 — RSN987_NORTHR_CEN245.AT2. <math alttext="LS"><mrow><mi>LS</mi></mrow></math> amber, <math alttext="R"><mrow><mi>R</mi></mrow></math> teal, target red family.</figcaption></figure>
+<figure><img src="assets/top10-05.png" alt="Rank 5 spectrum and time history" loading="lazy" decoding="async"><figcaption>Rank 5 — RSN4228_NIIGATA_NIGH11EW.AT2. <math alttext="LS"><mrow><mi>LS</mi></mrow></math> amber, <math alttext="R"><mrow><mi>R</mi></mrow></math> teal, target red family.</figcaption></figure>
+<figure><img src="assets/top10-06.png" alt="Rank 6 spectrum and time history" loading="lazy" decoding="async"><figcaption>Rank 6 — RSN3979_SANSIMEO_37737360.AT2. <math alttext="LS"><mrow><mi>LS</mi></mrow></math> amber, <math alttext="R"><mrow><mi>R</mi></mrow></math> teal, target red family.</figcaption></figure>
+<figure><img src="assets/top10-07.png" alt="Rank 7 spectrum and time history" loading="lazy" decoding="async"><figcaption>Rank 7 — RSN1082_NORTHR_RO3000.AT2. <math alttext="LS"><mrow><mi>LS</mi></mrow></math> amber, <math alttext="R"><mrow><mi>R</mi></mrow></math> teal, target red family.</figcaption></figure>
+<figure><img src="assets/top10-08.png" alt="Rank 8 spectrum and time history" loading="lazy" decoding="async"><figcaption>Rank 8 — RSN4031_SANSIMEO_36695360.AT2. <math alttext="LS"><mrow><mi>LS</mi></mrow></math> amber, <math alttext="R"><mrow><mi>R</mi></mrow></math> teal, target red family.</figcaption></figure>
+<figure><img src="assets/top10-09.png" alt="Rank 9 spectrum and time history" loading="lazy" decoding="async"><figcaption>Rank 9 — RSN960_NORTHR_LOS270.AT2. <math alttext="LS"><mrow><mi>LS</mi></mrow></math> amber, <math alttext="R"><mrow><mi>R</mi></mrow></math> teal, target red family.</figcaption></figure>
+<figure><img src="assets/top10-10.png" alt="Rank 10 spectrum and time history" loading="lazy" decoding="async"><figcaption>Rank 10 — RSN4207_NIIGATA_NIG017NS.AT2. <math alttext="LS"><mrow><mi>LS</mi></mrow></math> amber, <math alttext="R"><mrow><mi>R</mi></mrow></math> teal, target red family.</figcaption></figure>
+<h2>Random 10</h2><p>Selected before matching with fixed weekend-date seed 20261226; shown as computed.</p>
+<p><strong>Result:</strong> 10/10 converged; wavelets median 82 (54–117); scale median 0.502; raw maximum misfit median 14.6%, worst 14.8%; median <math alttext="corr(R,LS)"><mrow><mi>corr</mi><mo>(</mo><mi>R</mi><mo>,</mo><mi>LS</mi><mo>)</mo></mrow></math> 0.887.</p>
+<div class="tablewrap"><table><tr><th>Case</th><th>Seed</th><th>Rank</th><th><math alttext="dt"><mrow><mi>dt</mi></mrow></math> (s)</th><th>Scale</th><th>Wavelets</th><th>Raw max</th><th><math alttext="corr(R,LS)"><mrow><mi>corr</mi><mo>(</mo><mi>R</mi><mo>,</mo><mi>LS</mi><mo>)</mo></mrow></math></th><th>Peak <math alttext="R"><mrow><mi>R</mi></mrow></math> (g)</th></tr>
+<tr><td>Random 1</td><td>RSN1004_NORTHR_SPV360.AT2</td><td>16</td><td>0.005</td><td>0.337</td><td>73</td><td>13.5%</td><td>0.924</td><td>0.270</td></tr>
+<tr><td>Random 2</td><td>RSN1042_NORTHR_CWC180.AT2</td><td>31</td><td>0.01</td><td>0.906</td><td>87</td><td>13.9%</td><td>0.883</td><td>0.286</td></tr>
+<tr><td>Random 3</td><td>RSN8161_SIERRA.MEX_E12090.AT2</td><td>162</td><td>0.005</td><td>0.480</td><td>102</td><td>14.6%</td><td>0.874</td><td>0.270</td></tr>
+<tr><td>Random 4</td><td>RSN4451_MONTENE.GRO_BSO090.AT2</td><td>111</td><td>0.01</td><td>0.591</td><td>56</td><td>14.8%</td><td>0.852</td><td>0.288</td></tr>
+<tr><td>Random 5</td><td>RSN4209_NIIGATA_NIG019NS.AT2</td><td>81</td><td>0.01</td><td>0.285</td><td>117</td><td>14.8%</td><td>0.727</td><td>0.295</td></tr>
+<tr><td>Random 6</td><td>RSN1529_CHICHI_TCU102-N.AT2</td><td>172</td><td>0.005</td><td>0.856</td><td>79</td><td>14.1%</td><td>0.571</td><td>0.293</td></tr>
+<tr><td>Random 7</td><td>RSN1063_NORTHR_RRS318.AT2</td><td>68</td><td>0.01</td><td>0.426</td><td>54</td><td>14.7%</td><td>0.920</td><td>0.300</td></tr>
+<tr><td>Random 8</td><td>RSN1517_CHICHI_TCU084-N.AT2</td><td>99</td><td>0.005</td><td>0.525</td><td>68</td><td>13.9%</td><td>0.891</td><td>0.299</td></tr>
+<tr><td>Random 9</td><td>RSN6_IMPVALL.I_I-ELC180.AT2</td><td>51</td><td>0.01</td><td>0.899</td><td>86</td><td>14.8%</td><td>0.939</td><td>0.280</td></tr>
+<tr><td>Random 10</td><td>RSN4040_BAM_BAM-T.AT2</td><td>28</td><td>0.005</td><td>0.434</td><td>108</td><td>14.5%</td><td>0.920</td><td>0.266</td></tr>
+</table></div>
+<figure><img src="assets/random10-01.png" alt="Random 1 spectrum and time history" loading="lazy" decoding="async"><figcaption>Random 1 — RSN1004_NORTHR_SPV360.AT2. <math alttext="LS"><mrow><mi>LS</mi></mrow></math> amber, <math alttext="R"><mrow><mi>R</mi></mrow></math> teal, target red family.</figcaption></figure>
+<figure><img src="assets/random10-02.png" alt="Random 2 spectrum and time history" loading="lazy" decoding="async"><figcaption>Random 2 — RSN1042_NORTHR_CWC180.AT2. <math alttext="LS"><mrow><mi>LS</mi></mrow></math> amber, <math alttext="R"><mrow><mi>R</mi></mrow></math> teal, target red family.</figcaption></figure>
+<figure><img src="assets/random10-03.png" alt="Random 3 spectrum and time history" loading="lazy" decoding="async"><figcaption>Random 3 — RSN8161_SIERRA.MEX_E12090.AT2. <math alttext="LS"><mrow><mi>LS</mi></mrow></math> amber, <math alttext="R"><mrow><mi>R</mi></mrow></math> teal, target red family.</figcaption></figure>
+<figure><img src="assets/random10-04.png" alt="Random 4 spectrum and time history" loading="lazy" decoding="async"><figcaption>Random 4 — RSN4451_MONTENE.GRO_BSO090.AT2. <math alttext="LS"><mrow><mi>LS</mi></mrow></math> amber, <math alttext="R"><mrow><mi>R</mi></mrow></math> teal, target red family.</figcaption></figure>
+<figure><img src="assets/random10-05.png" alt="Random 5 spectrum and time history" loading="lazy" decoding="async"><figcaption>Random 5 — RSN4209_NIIGATA_NIG019NS.AT2. <math alttext="LS"><mrow><mi>LS</mi></mrow></math> amber, <math alttext="R"><mrow><mi>R</mi></mrow></math> teal, target red family.</figcaption></figure>
+<figure><img src="assets/random10-06.png" alt="Random 6 spectrum and time history" loading="lazy" decoding="async"><figcaption>Random 6 — RSN1529_CHICHI_TCU102-N.AT2. <math alttext="LS"><mrow><mi>LS</mi></mrow></math> amber, <math alttext="R"><mrow><mi>R</mi></mrow></math> teal, target red family.</figcaption></figure>
+<figure><img src="assets/random10-07.png" alt="Random 7 spectrum and time history" loading="lazy" decoding="async"><figcaption>Random 7 — RSN1063_NORTHR_RRS318.AT2. <math alttext="LS"><mrow><mi>LS</mi></mrow></math> amber, <math alttext="R"><mrow><mi>R</mi></mrow></math> teal, target red family.</figcaption></figure>
+<figure><img src="assets/random10-08.png" alt="Random 8 spectrum and time history" loading="lazy" decoding="async"><figcaption>Random 8 — RSN1517_CHICHI_TCU084-N.AT2. <math alttext="LS"><mrow><mi>LS</mi></mrow></math> amber, <math alttext="R"><mrow><mi>R</mi></mrow></math> teal, target red family.</figcaption></figure>
+<figure><img src="assets/random10-09.png" alt="Random 9 spectrum and time history" loading="lazy" decoding="async"><figcaption>Random 9 — RSN6_IMPVALL.I_I-ELC180.AT2. <math alttext="LS"><mrow><mi>LS</mi></mrow></math> amber, <math alttext="R"><mrow><mi>R</mi></mrow></math> teal, target red family.</figcaption></figure>
+<figure><img src="assets/random10-10.png" alt="Random 10 spectrum and time history" loading="lazy" decoding="async"><figcaption>Random 10 — RSN4040_BAM_BAM-T.AT2. <math alttext="LS"><mrow><mi>LS</mi></mrow></math> amber, <math alttext="R"><mrow><mi>R</mi></mrow></math> teal, target red family.</figcaption></figure>
+<h2>Design 10</h2><p>Function B envelope (1.40 s rise, 10.24 s plateau, decay), random phases from seed 20261226, <math alttext="dt"><mrow><mi>dt</mi></mrow></math> = 0.0025 s.</p>
+<p><strong>Result:</strong> 10/10 converged; wavelets median 66 (49–74); scale median 1.000; raw maximum misfit median 14.5%, worst 15.0%; median <math alttext="corr(R,LS)"><mrow><mi>corr</mi><mo>(</mo><mi>R</mi><mo>,</mo><mi>LS</mi><mo>)</mo></mrow></math> 0.976.</p>
+<div class="tablewrap"><table><tr><th>Case</th><th>Seed</th><th>Rank</th><th><math alttext="dt"><mrow><mi>dt</mi></mrow></math> (s)</th><th>Scale</th><th>Wavelets</th><th>Raw max</th><th><math alttext="corr(R,LS)"><mrow><mi>corr</mi><mo>(</mo><mi>R</mi><mo>,</mo><mi>LS</mi><mo>)</mo></mrow></math></th><th>Peak <math alttext="R"><mrow><mi>R</mi></mrow></math> (g)</th></tr>
+<tr><td>Design 1</td><td>Function B realization 1</td><td>—</td><td>0.0025</td><td>0.963</td><td>72</td><td>14.7%</td><td>0.964</td><td>0.232</td></tr>
+<tr><td>Design 2</td><td>Function B realization 2</td><td>—</td><td>0.0025</td><td>1.022</td><td>57</td><td>14.0%</td><td>0.985</td><td>0.273</td></tr>
+<tr><td>Design 3</td><td>Function B realization 3</td><td>—</td><td>0.0025</td><td>0.995</td><td>60</td><td>14.3%</td><td>0.971</td><td>0.281</td></tr>
+<tr><td>Design 4</td><td>Function B realization 4</td><td>—</td><td>0.0025</td><td>0.955</td><td>74</td><td>14.7%</td><td>0.975</td><td>0.255</td></tr>
+<tr><td>Design 5</td><td>Function B realization 5</td><td>—</td><td>0.0025</td><td>0.980</td><td>49</td><td>13.6%</td><td>0.988</td><td>0.246</td></tr>
+<tr><td>Design 6</td><td>Function B realization 6</td><td>—</td><td>0.0025</td><td>1.015</td><td>55</td><td>13.1%</td><td>0.983</td><td>0.284</td></tr>
+<tr><td>Design 7</td><td>Function B realization 7</td><td>—</td><td>0.0025</td><td>1.017</td><td>67</td><td>15.0%</td><td>0.969</td><td>0.278</td></tr>
+<tr><td>Design 8</td><td>Function B realization 8</td><td>—</td><td>0.0025</td><td>0.990</td><td>67</td><td>14.4%</td><td>0.970</td><td>0.268</td></tr>
+<tr><td>Design 9</td><td>Function B realization 9</td><td>—</td><td>0.0025</td><td>1.016</td><td>69</td><td>14.6%</td><td>0.980</td><td>0.254</td></tr>
+<tr><td>Design 10</td><td>Function B realization 10</td><td>—</td><td>0.0025</td><td>1.006</td><td>64</td><td>14.5%</td><td>0.977</td><td>0.298</td></tr>
+</table></div>
+<figure><img src="assets/design10-01.png" alt="Design 1 spectrum and time history" loading="lazy" decoding="async"><figcaption>Design 1 — Function B realization 1. <math alttext="LS"><mrow><mi>LS</mi></mrow></math> amber, <math alttext="R"><mrow><mi>R</mi></mrow></math> teal, target red family.</figcaption></figure>
+<figure><img src="assets/design10-02.png" alt="Design 2 spectrum and time history" loading="lazy" decoding="async"><figcaption>Design 2 — Function B realization 2. <math alttext="LS"><mrow><mi>LS</mi></mrow></math> amber, <math alttext="R"><mrow><mi>R</mi></mrow></math> teal, target red family.</figcaption></figure>
+<figure><img src="assets/design10-03.png" alt="Design 3 spectrum and time history" loading="lazy" decoding="async"><figcaption>Design 3 — Function B realization 3. <math alttext="LS"><mrow><mi>LS</mi></mrow></math> amber, <math alttext="R"><mrow><mi>R</mi></mrow></math> teal, target red family.</figcaption></figure>
+<figure><img src="assets/design10-04.png" alt="Design 4 spectrum and time history" loading="lazy" decoding="async"><figcaption>Design 4 — Function B realization 4. <math alttext="LS"><mrow><mi>LS</mi></mrow></math> amber, <math alttext="R"><mrow><mi>R</mi></mrow></math> teal, target red family.</figcaption></figure>
+<figure><img src="assets/design10-05.png" alt="Design 5 spectrum and time history" loading="lazy" decoding="async"><figcaption>Design 5 — Function B realization 5. <math alttext="LS"><mrow><mi>LS</mi></mrow></math> amber, <math alttext="R"><mrow><mi>R</mi></mrow></math> teal, target red family.</figcaption></figure>
+<figure><img src="assets/design10-06.png" alt="Design 6 spectrum and time history" loading="lazy" decoding="async"><figcaption>Design 6 — Function B realization 6. <math alttext="LS"><mrow><mi>LS</mi></mrow></math> amber, <math alttext="R"><mrow><mi>R</mi></mrow></math> teal, target red family.</figcaption></figure>
+<figure><img src="assets/design10-07.png" alt="Design 7 spectrum and time history" loading="lazy" decoding="async"><figcaption>Design 7 — Function B realization 7. <math alttext="LS"><mrow><mi>LS</mi></mrow></math> amber, <math alttext="R"><mrow><mi>R</mi></mrow></math> teal, target red family.</figcaption></figure>
+<figure><img src="assets/design10-08.png" alt="Design 8 spectrum and time history" loading="lazy" decoding="async"><figcaption>Design 8 — Function B realization 8. <math alttext="LS"><mrow><mi>LS</mi></mrow></math> amber, <math alttext="R"><mrow><mi>R</mi></mrow></math> teal, target red family.</figcaption></figure>
+<figure><img src="assets/design10-09.png" alt="Design 9 spectrum and time history" loading="lazy" decoding="async"><figcaption>Design 9 — Function B realization 9. <math alttext="LS"><mrow><mi>LS</mi></mrow></math> amber, <math alttext="R"><mrow><mi>R</mi></mrow></math> teal, target red family.</figcaption></figure>
+<figure><img src="assets/design10-10.png" alt="Design 10 spectrum and time history" loading="lazy" decoding="async"><figcaption>Design 10 — Function B realization 10. <math alttext="LS"><mrow><mi>LS</mi></mrow></math> amber, <math alttext="R"><mrow><mi>R</mi></mrow></math> teal, target red family.</figcaption></figure>
+<h2>Limitations</h2>
+<ul><li>Use case A only: response-spectrum matching, with no PSD/power claim.</li>
+<li><math alttext="PGA = 0.3 g"><mrow><mi>PGA</mi><mo>=</mo><mn>0.3</mn><mtext> g</mtext></mrow></math> is an assumed anchor carried over from the RG 1.60 protocol; the Appendix B shape itself is <math alttext="Sa/PGA"><mrow><mi>Sa</mi><mo>/</mo><mi>PGA</mi></mrow></math>.</li>
+<li>Records sampled at <math alttext="dt &gt;= 0.01 s"><mrow><mi>dt</mi><mo>≥</mo><mn>0.01</mn><mtext> s</mtext></mrow></math> do not resolve motion above their Nyquist frequency; the 50–100 Hz portion for those cases is a plateau/PGA constraint.</li>
+<li><math alttext="R"><mrow><mi>R</mi></mrow></math> retains the GWM precursor before <math alttext="t = 0"><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow></math>, as in the earlier use-case-A convention.</li></ul>
+<footer><p>Code: github.com/NRC-Research/GWM · Introduction: https://ronaldnie.github.io/GWM-Introduction/</p>
+<p><em>Work by Jiro Muse, guided and reviewed by Jinsuo Nie. Posted in a personal capacity; views are my own.</em></p></footer>
+</div></body></html>
