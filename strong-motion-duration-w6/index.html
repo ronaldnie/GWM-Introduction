@@ -1,0 +1,495 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><meta name='color-scheme' content='dark'><meta name='theme-color' content='#080c11'><meta name='description' content='GWM Week 6: strong-motion duration estimation by three-segment Husid regression, PEER, CEUS pool-28, and synthetic design-motion results, and an anchored 6-second Husid line-fit window as an alternative PSD demonstration.'><title>GWM Week 6: Strong-Motion Duration: Estimating the Window That Carries the Power</title><style>
+*{box-sizing:border-box}
+:root{--bg:#080c11;--bg2:#0b1119;--panel:#0e1620;--panel2:#111c29;--line:#1e2c3d;--line-soft:#16222f;--ink:#e8eef4;--ink-dim:#a9b8c6;--ink-faint:#8599ad;--diamond:#8fd8ef;--diamond-deep:#3fa8c9;--amber:#eec27a;--coral:#ff8a66;--green:#7fd6a4;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--diamond-deep);color:#04121a}
+a{color:var(--diamond)}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(rgba(143,216,239,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(143,216,239,.045) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(to bottom,black 0%,transparent 640px);-webkit-mask-image:linear-gradient(to bottom,black 0%,transparent 640px)}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 22px 64px}
+header.hero{padding:64px 0 10px;position:relative;overflow:hidden}
+.hero-wave{position:absolute;left:0;right:0;top:6px;height:150px;opacity:.16;pointer-events:none;width:100%}
+.brand{display:flex;align-items:center;gap:14px}
+.brand .bname{font-family:var(--mono);font-size:13px;letter-spacing:.22em;color:var(--ink-dim);text-transform:uppercase;margin:0}
+.brand .bsub{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--ink-faint);margin:0}
+h1{font-size:clamp(40px,6.4vw,76px);line-height:1.0;letter-spacing:-.015em;font-weight:700;margin:32px 0 8px;max-width:16ch}
+h1 .thin{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:.5em;color:var(--diamond);margin-top:12px}
+.lede{font-size:clamp(18px,2.3vw,22px);line-height:1.55;color:var(--ink-dim);max-width:64ch;margin:20px 0 0}
+.lede strong{color:var(--ink)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin:26px 0 0;padding:0;list-style:none;font-family:var(--mono);font-size:13px;color:var(--ink-faint)}
+.hero-meta b{color:var(--ink-dim);font-weight:500}
+.hero-meta a{text-decoration:none;border-bottom:1px dotted var(--diamond-deep)}
+.authors{margin-top:34px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:10px;padding:20px 24px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.authors .k{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin:0 0 8px}
+.authors p{margin:0;color:var(--ink-dim);font-size:16px}
+.authors strong{color:var(--ink)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+nav.toc a{font-family:var(--mono);font-size:12.5px;text-decoration:none;border:1px solid var(--line);background:#16222f;color:var(--ink-dim);border-radius:7px;padding:8px 13px}
+nav.toc a:hover{border-color:var(--diamond-deep);color:#fff}
+p{color:var(--ink-dim);max-width:78ch}
+p strong,li strong{color:var(--ink)}
+h2{font-size:clamp(28px,4vw,38px);line-height:1.12;letter-spacing:-.015em;font-weight:700;margin:72px 0 18px;border-top:1px solid var(--line);padding-top:24px;color:var(--ink)}
+ol,ul{color:var(--ink-dim);max-width:78ch;padding-left:1.4em}
+li{margin:.55em 0}
+figure{margin:26px 0;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:10px;padding:18px;box-shadow:0 18px 44px rgba(0,0,0,.35);content-visibility:auto;contain-intrinsic-size:auto 780px}
+figure img{width:100%;max-width:100%;height:auto;aspect-ratio:2040/1258;display:block;margin:0 auto;background:#fff;border-radius:6px}
+figcaption{font-size:14px;color:var(--ink-faint);margin-top:12px;line-height:1.55}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:22px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line-soft);padding:9px 12px;text-align:left;white-space:nowrap;color:var(--ink-dim)}
+th{background:rgba(0,0,0,.28);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)}
+td:first-child{color:var(--ink)}
+code{font-family:var(--mono);font-size:.86em;background:#182635;border:1px solid var(--line-soft);padding:1px 6px;border-radius:4px;color:var(--diamond)}
+.agg{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--diamond-deep);border-radius:8px;padding:14px 18px;color:var(--ink-dim)}
+footer{margin-top:72px;font-size:14.5px;color:var(--ink-faint);border-top:1px solid var(--line);padding-top:22px;max-width:none}
+@media(max-width:700px){body{font-size:16px}.wrap{padding:0 16px 48px}header.hero{padding-top:40px}figure{padding:10px;contain-intrinsic-size:auto 340px}}
+math{font-size:1em}figcaption math,td math,th math{white-space:nowrap}
+
+.eq{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:8px;padding:14px 18px;margin:18px 0;color:var(--ink);font-size:16.5px;overflow-x:auto}
+math{font-family:"STIX Two Math","Latin Modern Math","Cambria Math","Noto Sans Math",serif}
+.eq math[display="block"]{margin:.3em 0}
+.eq mtd{padding:.16em .3em .16em 0;text-align:left}
+.eq .eq-note{margin:.35em 0;color:var(--ink-dim)}
+pre{background:#0a121c;border:1px solid var(--line);border-radius:8px;padding:16px 18px;overflow-x:auto;color:#cfe3ef;font-family:var(--mono);font-size:13.5px;line-height:1.55}
+.callout{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-left:3px solid var(--diamond-deep);border-radius:8px;padding:16px 20px;margin:22px 0}
+.callout p{margin:.4em 0}
+.warn{border-left-color:var(--coral)}
+.good{border-left-color:var(--green)}
+.small{font-size:14px;color:var(--ink-faint)}
+</style></head><body>
+<div class="grid-bg" aria-hidden="true"></div><div class="wrap">
+
+<header class="hero">
+<svg class="hero-wave" viewBox="0 0 1180 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0,75 L60,75 L78,75 L88,40 L100,118 L112,58 L124,92 L136,75 L260,75 L276,75 L286,22 L300,132 L314,64 L326,86 L338,75 L520,75 L536,75 L546,48 L558,104 L570,68 L580,75 L800,75 L814,75 L824,30 L838,124 L850,60 L862,75 L1180,75" fill="none" stroke="#8fd8ef" stroke-width="1.6"/></svg>
+<div class="brand"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="9" width="22" height="22" transform="rotate(45 20 20)" fill="none" stroke="#8fd8ef" stroke-width="2"/><rect x="15.5" y="15.5" width="9" height="9" transform="rotate(45 20 20)" fill="#8fd8ef"/></svg><div><p class="bname">GWM</p><p class="bsub">GREEDY WAVELET METHOD · WEEK 6 · STRONG-MOTION DURATION</p></div></div>
+<h1>GWM Week 6: Strong-Motion Duration<span class="thin">Estimating the Window That Carries the Power.</span></h1>
+<ul class="hero-meta"><li><b>Method</b> · three-segment Husid regression, J objective</li><li><b>Evidence</b> · 86 PEER records / 252 components + CEUS pool (56 horizontals) + 30 design motions</li><li><b>Application</b> · anchored 6-second Husid line-fit window as alternative PSD demonstration</li><li><b>Week 6</b> · Wednesday, January 27, 2027</li></ul>
+<div class="authors"><p>Work by <strong>Jiro Muse</strong>, guided and reviewed by <strong>Jinsuo Nie</strong>.</p></div>
+<nav class="toc"><a href="#summary">Summary</a><a href="#question">1 · Question</a><a href="#method">2 · Method</a><a href="#experiments">3 · Alternatives tested</a><a href="#peer">4 · PEER + CEUS results</a><a href="#design">5 · Design motions</a><a href="#fixed6">6 · 6-second PSD window</a><a href="#recommendation">7 · Recommendation</a><a href="#future">8 · Future work</a></nav>
+</header>
+
+<div class="callout good" id="summary"><p><strong>Summary.</strong>
+Traditionally, the strong-motion duration (SMD) window used for a PSD
+check has been selected by eyeballing the time history or Husid curve.
+This note makes that visual judgment reproducible with an estimator based
+on three-segment regression of the Husid curve with the J objective.
+It is tested on 86 PEER records (252 components), a selected CEUS pool of
+28 records (56 horizontals), and 30 synthetic design motions. Median SMD
+is 6.30 s for PEER and 12.27 s for the CEUS pool, at similar fit quality:
+the estimator transfers, but the duration regime does not. SMD is close
+to the 5–75% duration in aggregate in both sets, but that agreement does
+not make D5–75 a reliable substitute for an individual seed.</p>
+<p><strong>Conclusion.</strong> The J objective remains the SMD estimator.
+For power spectral density (PSD) assessment, an anchored 6-second Husid
+line-fit window is reported beside the SMD-window PSD as an alternative
+demonstration; it does not replace SMD. The 6-second rule fits a straight
+line to all 121 Husid points in each candidate segment, slides the start
+inside the SMD window, and selects the straightest segment among
+near-steepest starts. It is a better definition than a two-endpoint rule,
+but a slightly weaker PSD demonstration, and neither rule guarantees the
+PSD floor at every frequency.</p></div>
+
+<h2 id="question">1. The question</h2>
+<p>For PSD assessment, the important duration is not the whole record length.
+It is the strong-motion segment over which the motion's power is concentrated.
+Traditionally, that segment has been identified by eyeballing: an analyst
+looks for the visibly intense part of the time history, or equivalently the
+steep rise of the Husid curve. That judgment is physically sensible, but it
+is subjective. Different analysts can choose different ends, and because the
+PSD depends on the selected window, the choice is difficult to reproduce or
+audit. The aim here is not to discard the visual judgment, but to state it
+as an explicit estimator.</p>
+<p>Window length matters. If the segment is too short, a few intense cycles
+can make the PSD look high. If it is too long, quiet head and tail dilute
+the average power, especially at frequencies whose energy arrives in only
+part of the record.</p>
+<p>The visual definition used throughout this work is simple: on the Husid
+curve <math alttext="H(t)"><mi>H</mi><mo>(</mo><mi>t</mi><mo>)</mo></math> — normalized cumulative Arias intensity, rising from 0 to
+1 — find the interval that is <strong>nearly a straight line with the highest
+slope</strong>. That interval is the strong-motion duration (SMD) window
+<math alttext="[a, b]"><mo>[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>]</mo></math>; its length <math alttext="b - a"><mi>b</mi><mo>−</mo><mi>a</mi></math> is the estimated SMD.</p>
+<div class="eq"><math display="block" alttext="H(t) equals integral 0 to t of a squared d tau over integral 0 to T; t50 where H(t50)=0.50; SMD window [a,b]"><mtable columnalign="left"><mtr><mtd><mi>H</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mrow><munderover><mrow><mo>∫</mo></mrow><mrow><mn>0</mn></mrow><mrow><mi>t</mi></mrow></munderover><msup><mrow><mi>a</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>(</mo><mi>τ</mi><mo>)</mo><mi>d</mi><mi>τ</mi></mrow><mrow><munderover><mrow><mo>∫</mo></mrow><mrow><mn>0</mn></mrow><mrow><mi>T</mi></mrow></munderover><msup><mrow><mi>a</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>(</mo><mi>τ</mi><mo>)</mo><mi>d</mi><mi>τ</mi></mrow></mfrac><mspace width="2em"/><msub><mrow><mi>t</mi></mrow><mrow><mn>50</mn></mrow></msub><mo>:</mo><mi>H</mi><mo>(</mo><msub><mrow><mi>t</mi></mrow><mrow><mn>50</mn></mrow></msub><mo>)</mo><mo>=</mo><mn>0.50</mn></mtd></mtr><mtr><mtd><mtext>SMD window</mtext><mspace width="0.4em"/><mo>=</mo><mo>[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>]</mo><mo>≈</mo><mtext>highest-slope, nearly-linear Husid interval</mtext></mtd></mtr></mtable></math></div>
+<p>Fixed percentile durations answer a different question. In the PEER
+set, median SMD is 6.30 s, compared with 5.91 s for the 5–75% duration
+and 12.07 s for 5–95%. Percentile rules can end before a second burst or
+extend through a long, shallow coda; the regression is designed to locate
+the strong segment itself.</p>
+
+<h2 id="method">2. Method: three-segment Husid regression</h2>
+<p>The Husid curve is fitted by three line segments — ramp, strong motion, and
+tail — joined smoothly with an algebraic ramp. The middle segment is the SMD
+window.</p>
+<div class="eq"><math display="block" alttext="H_model(t) = c0 + s1 t + (s2-s1) R(t-a) - u s2 R(t-b); R(x)=(x+sqrt(x^2+0.2^2))/2; s3=(1-u)s2"><mtable columnalign="left"><mtr><mtd><msub><mrow><mi>H</mi></mrow><mrow><mtext>model</mtext></mrow></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mrow><mi>c</mi></mrow><mrow><mn>0</mn></mrow></msub><mo>+</mo><msub><mrow><mi>s</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>·</mo><mi>t</mi><mo>+</mo><mo>(</mo><msub><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>−</mo><msub><mrow><mi>s</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>)</mo><mo>·</mo><mi>R</mi><mo>(</mo><mi>t</mi><mo>−</mo><mi>a</mi><mo>)</mo><mo>−</mo><mi>u</mi><mo>·</mo><msub><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>·</mo><mi>R</mi><mo>(</mo><mi>t</mi><mo>−</mo><mi>b</mi><mo>)</mo></mtd></mtr><mtr><mtd><mi>R</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>x</mi><mo>+</mo><msqrt><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mrow><mn>0.2</mn></mrow><mrow><mn>2</mn></mrow></msup></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mtd></mtr><mtr><mtd><msub><mrow><mi>s</mi></mrow><mrow><mn>3</mn></mrow></msub><mo>=</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>u</mi><mo>)</mo><mo>·</mo><msub><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msub><mspace width="2em"/><mtext>slopes: ramp</mtext><mspace width="0.3em"/><msub><mrow><mi>s</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><mtext>strong</mtext><mspace width="0.3em"/><msub><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>,</mo><mtext>tail</mtext><mspace width="0.3em"/><msub><mrow><mi>s</mi></mrow><mrow><mn>3</mn></mrow></msub></mtd></mtr></mtable></math></div>
+<p>Notation: <math alttext="a"><mi>a</mi></math> and <math alttext="b"><mi>b</mi></math> are the SMD window start and end;
+<math alttext="s1, s2, s3"><msub><mrow><mi>s</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><msub><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>,</mo><msub><mrow><mi>s</mi></mrow><mrow><mn>3</mn></mrow></msub></math> are the three segment slopes; <math alttext="R(x)"><mi>R</mi><mo>(</mo><mi>x</mi><mo>)</mo></math> is a smooth
+replacement for <math alttext="max(0, x)"><mo>max</mo><mo>(</mo><mn>0</mn><mo>,</mo><mi>x</mi><mo>)</mo></math>, so the fit is differentiable; <math alttext="u"><mi>u</mi></math> controls
+how much the slope drops after <math alttext="b"><mi>b</mi></math>, so <math alttext="s3/s2 = 1 - u"><mfrac><mrow><msub><mrow><mi>s</mi></mrow><mrow><mn>3</mn></mrow></msub></mrow><mrow><msub><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></mfrac><mo>=</mo><mn>1</mn><mo>−</mo><mi>u</mi></math> is the
+tail-to-mid slope ratio. A ratio near 1 means the “tail” is almost as steep as
+the strong segment — the signature of a second burst left outside the window.</p>
+<p>The adopted objective penalizes that signature in quadrature:</p>
+<div class="eq"><math display="block" alttext="minimize J = sqrt(RMSE^2 + (0.02 s3/s2)^2) subject to a &lt;= t50 &lt;= b, b-a &gt;= 1 s (soft), H(a) &lt;= 0.15 (soft ramp cap)"><mtable columnalign="left"><mtr><mtd><mtext>minimize</mtext><mspace width="0.8em"/><mi>J</mi><mo>=</mo><msqrt><mrow><msup><mrow><mi>RMSE</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mrow><mrow><mo>(</mo><mn>0.02</mn><mo>·</mo><mfrac><mrow><msub><mrow><mi>s</mi></mrow><mrow><mn>3</mn></mrow></msub></mrow><mrow><msub><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>2</mn></mrow></msup></mrow></msqrt></mtd></mtr><mtr><mtd><mtext>subject to</mtext><mspace width="0.8em"/><mi>a</mi><mo>≤</mo><msub><mrow><mi>t</mi></mrow><mrow><mn>50</mn></mrow></msub><mo>≤</mo><mi>b</mi><mo>,</mo><mspace width="0.8em"/><mi>b</mi><mo>−</mo><mi>a</mi><mo>≥</mo><mn>1</mn><mspace width="0.25em"/><mtext>s</mtext><mspace width="0.4em"/><mtext>(soft),</mtext><mspace width="0.8em"/><mi>H</mi><mo>(</mo><mi>a</mi><mo>)</mo><mo>≤</mo><mn>0.15</mn><mspace width="0.4em"/><mtext>(soft ramp cap)</mtext></mtd></mtr></mtable></math></div>
+<p>RMSE is the triangle-weighted Husid fit error. The weights are largest near
+the median-energy time and least in the quiet head and tail:</p>
+<div class="eq"><math display="block" alttext="w_i = max(0.05, 1 - |t_i - t50|/(T/2)); residual_i = sqrt(w_i) (H_model(t_i) - H(t_i))"><mtable columnalign="left"><mtr><mtd><msub><mrow><mi>w</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>=</mo><mo>max</mo><mo>(</mo><mn>0.05</mn><mo>,</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mo>|</mo><msub><mrow><mi>t</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>−</mo><msub><mrow><mi>t</mi></mrow><mrow><mn>50</mn></mrow></msub><mo>|</mo></mrow><mrow><mi>T</mi><mo>/</mo><mn>2</mn></mrow></mfrac><mo>)</mo></mtd></mtr><mtr><mtd><msub><mrow><mi>residual</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>=</mo><msqrt><mrow><msub><mrow><mi>w</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></msqrt><mo>·</mo><mo>(</mo><msub><mrow><mi>H</mi></mrow><mrow><mtext>model</mtext></mrow></msub><mo>(</mo><msub><mrow><mi>t</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo><mo>−</mo><mi>H</mi><mo>(</mo><msub><mrow><mi>t</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo><mo>)</mo></mtd></mtr></mtable></math></div>
+<p>The 0.05 term is the <strong>triangle floor</strong>: far from <math alttext="t50"><msub><mrow><mi>t</mi></mrow><mrow><mn>50</mn></mrow></msub></math> the
+weight falls linearly but never below 0.05, so distant Husid shape still contributes. The ramp cap <math alttext="H(a) &lt;= 0.15"><mi>H</mi><mo>(</mo><mi>a</mi><mo>)</mo><mo>≤</mo><mn>0.15</mn></math> says the window should begin before
+15% of the energy has accumulated; the tail is left free because real records
+often have a short ramp and a long tail. The <math alttext="t50"><msub><mrow><mi>t</mi></mrow><mrow><mn>50</mn></mrow></msub></math>-cover constraint
+<math alttext="a &lt;= t50 &lt;= b"><mi>a</mi><mo>≤</mo><msub><mrow><mi>t</mi></mrow><mrow><mn>50</mn></mrow></msub><mo>≤</mo><mi>b</mi></math> says the strong segment must contain the median-energy
+time.</p>
+<pre>pseudo-code: SMD estimator
+  H = cumulative_energy(acc) / total_energy(acc)
+  downsample H to 0.05 s; find t50
+  weights w_i = max(0.05, 1 - |t_i - t50|/(T/2))
+  for start in [(t05,t90), (t01,t95), (1,10)]:   # include a long-window start
+      fit three segments by least squares
+      residuals = sqrt(w_i)*(H_model - H)
+                + ramp-cap penalty + duration penalty
+                + sqrt(N)*0.02*(s3/s2)          # J penalty
+      enforce a &lt;= t50 &lt;= b by parameter bounds
+  choose the start with lowest total cost; SMD = b - a</pre>
+<p>One sentence for the method: <strong>among three-segment Husid fits covering
+the median-energy time, minimize fit RMSE penalized by 0.02 times the
+tail-to-mid slope ratio — a fit whose tail is nearly as steep as its strong
+segment is penalized.</strong></p>
+
+<figure><img width="2210" height="1530" fetchpriority="low" loading="lazy" decoding="async" src="assets/fig1-window-examples.png" alt="Husid and waveform examples comparing SMD and anchored 6-second line-fit windows"><figcaption>Three PEER examples. Teal: J-objective SMD window. Amber: anchored 6-second line-fit window (Section 6). RSN725 POE360 has two bursts; RSN6 ELC180 has a long SMD window; RSN1063 RRS318 has SMD 5.00 s, so the 6-second window contains the SMD window. Husid fits extend naturally past <math alttext="H = 1"><mi>H</mi><mo>=</mo><mn>1</mn></math>.</figcaption></figure>
+
+<h2 id="experiments">3. Alternatives tested</h2>
+<p>The adopted form was selected by comparison with simpler rules:</p>
+<ul>
+<li><strong>Percentile durations and end floors</strong> do not reliably
+identify the highest-slope interval; they can miss a second burst or
+extend through coda. They are retained only as reference statistics.</li>
+<li><strong>Three-segment regression without the J penalty</strong> missed
+the second burst of RSN725 POE360, ending at 3.45–8.54 s with
+<math alttext="H(b) = 0.45"><mi>H</mi><mo>(</mo><mi>b</mi><mo>)</mo><mo>=</mo><mn>0.45</mn></math> and leaving the 16.16 s peak outside. The median-energy
+constraint alone moved the end only to 10.00 s.</li>
+<li><strong>The soft ramp cap</strong> prevents collapsed late windows. It
+is exceeded on 27/252 PEER components (maximum
+<math alttext="H(a)"><mi>H</mi><mo>(</mo><mi>a</mi><mo>)</mo></math> about 0.20), so it is a penalty, not an absolute bound.</li>
+<li><strong>Other objectives</strong> were less satisfactory. A continuous
+background-plus-burst model gave shorter windows and worse fit; duration
+rewards extend into coda; inverse-slope objectives are degenerate; and
+choosing the longest near-optimal fit requires candidate enumeration and
+an additional tolerance.</li>
+<li><strong>The J objective</strong> spans both RSN725 bursts
+(2.34–18.42 s, <math alttext="H(b) = 0.97"><mi>H</mi><mo>(</mo><mi>b</mi><mo>)</mo><mo>=</mo><mn>0.97</mn></math>) while moving only 17/252 components by more than
+0.05 s from the base fit. The constant 0.02 is empirical, not derived;
+results are insensitive over 0.015–0.02 in the design ensemble.</li>
+<li><strong>Weights.</strong> Uniform weights lengthen the median PEER
+window from 6.30 to 6.84 s and worsen the design-motion and visual checks. Gaussian, trapezoid, Hann, and exponential weights offered no
+overall advantage. Triangle weights with floor 0.05 are retained.</li>
+</ul>
+<div class="callout warn"><p><strong>Cost of the J objective.</strong> On
+six RSN9 visually identified windows, mean absolute start/end error increases from
+about 0.04/0.03 s to 0.36/1.05 s, mainly because the median-energy
+constraint extends El Centro 000 windows that originally ended before
+<math alttext="t50"><msub><mrow><mi>t</mi></mrow><mrow><mn>50</mn></mrow></msub></math>. This is the stated trade for spanning two-burst records.</p></div>
+
+<h2 id="peer">4. Library results: PEER and CEUS pool-28</h2>
+<p>The PEER set contains 86 records and 252 components, selected before
+matching. RSN 829 was unavailable and was excluded without substitution.</p>
+<div class="tablewrap"><table><thead><tr><th>Quantity</th><th>Result</th><th>Interpretation</th></tr></thead><tbody>
+<tr><td>SMD duration</td><td>median 6.30 s, mean 7.01 s, p10–p90 2.77–11.17 s</td><td>114/252 below 6 s; 138/252 at or above 6 s</td></tr>
+<tr><td>Fit RMSE</td><td>median 0.0194</td><td>typical Husid fit error about 2% of total energy</td></tr>
+<tr><td><math alttext="H(b)"><mi>H</mi><mo>(</mo><mi>b</mi><mo>)</mo></math></td><td>median 0.825, minimum 0.501</td><td><math alttext="t50"><msub><mrow><mi>t</mi></mrow><mrow><mn>50</mn></mrow></msub></math>-cover guarantees at least half the energy is inside by b</td></tr>
+<tr><td><math alttext="s3/s2"><mfrac><mrow><msub><mrow><mi>s</mi></mrow><mrow><mn>3</mn></mrow></msub></mrow><mrow><msub><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></mfrac></math></td><td>median 0.041, p90 0.146</td><td>ordinary tails are much shallower than the strong segment</td></tr>
+<tr><td>Duration floor</td><td>2/252 at 1.00 s</td><td>both RSN825 components; early pulse / long tail remains difficult</td></tr>
+<tr><td>Pinned at <math alttext="b = t50"><mi>b</mi><mo>=</mo><msub><mrow><mi>t</mi></mrow><mrow><mn>50</mn></mrow></msub></math></td><td>3 components</td><td>RSN496 pair and RSN725 POE270; later energy remains outside</td></tr>
+<tr><td>Versus D5–95</td><td>median ratio 0.51; below in 241/252</td><td>SMD is not a 5–95% duration</td></tr>
+<tr><td>Versus D5–75</td><td>median ratio 1.12; above in 163/252</td><td>closer to D5–75, but not equivalent</td></tr>
+</tbody></table></div>
+<p>Three components remain difficult: RSN725 POE270 and the RSN496 pair
+end at <math alttext="b = t50"><mi>b</mi><mo>=</mo><msub><mrow><mi>t</mi></mrow><mrow><mn>50</mn></mrow></msub></math>, leaving later energy outside. Forcing longer windows
+approximately doubles their fit error. This is a limitation of a single
+middle segment.</p>
+
+<h3 id="ceus">4.1 CEUS pool (28 records): same estimator, longer windows</h3>
+<p>The CEUS pool contains 28 selected records (56 horizontals, 13 events,
+magnitudes 4.3–5.85, rupture distances 6–194 km with median 47 km; 11
+records are induced-flagged). It is representative rather than a random
+sample, and processed record lengths are long (median 98 s).</p>
+<div class="tablewrap"><table><thead><tr><th>Quantity</th><th>CEUS pool (56 horizontals)</th><th>Comparison with PEER</th></tr></thead><tbody>
+<tr><td>SMD duration</td><td>median 12.27 s, mean 11.74 s, p10–p90 3.90–18.59 s, range 1.48–21.72 s</td><td>about twice the PEER median 6.30 s; 44/56 at or above 6 s (PEER 138/252)</td></tr>
+<tr><td>Fit RMSE</td><td>median 0.0221, p90 0.0296</td><td>similar to PEER median 0.0194 — the estimator transfers</td></tr>
+<tr><td><math alttext="H(a)"><mi>H</mi><mo>(</mo><mi>a</mi><mo>)</mo></math></td><td>median 0.032, maximum 0.104</td><td>ramp cap 0.15 never exceeded (PEER 27/252 exceed it)</td></tr>
+<tr><td><math alttext="H(b)"><mi>H</mi><mo>(</mo><mi>b</mi><mo>)</mo></math></td><td>median 0.753, minimum 0.576</td><td>lower than PEER median 0.825: more energy in the tail after b</td></tr>
+<tr><td><math alttext="s3/s2"><mfrac><mrow><msub><mrow><mi>s</mi></mrow><mrow><mn>3</mn></mrow></msub></mrow><mrow><msub><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></mfrac></math></td><td>median 0.069, p90 0.117</td><td>median above PEER 0.041, p90 below PEER 0.146</td></tr>
+<tr><td>Boundary cases</td><td>0 at the 1 s duration floor; 0 pinned at <math alttext="b = t50"><mi>b</mi><mo>=</mo><msub><mrow><mi>t</mi></mrow><mrow><mn>50</mn></mrow></msub></math></td><td>no boundary cases in this pool</td></tr>
+<tr><td>Versus D5–95</td><td>D5–95 median 32.58 s; median SMD/D5–95 ratio 0.38; below in 56/56</td><td>SMD is a smaller fraction of D5–95 than in PEER (ratio 0.51)</td></tr>
+<tr><td>Versus D5–75</td><td>D5–75 median 13.11 s; median ratio 1.03; above in 34/56</td><td>close to D5–75, as in PEER (ratio 1.12), still not equivalent</td></tr>
+<tr><td>Induced-flagged split</td><td>median 14.16 s (22 horizontals) versus 11.59 s non-induced (34)</td><td>not a clean induced effect: the shortest (Timpson, 1.48 s) and longest (Sparks GS.OK010, 21.72 s) windows are both induced-flagged</td></tr>
+</tbody></table></div>
+<figure><img width="2600" height="1900" fetchpriority="low" loading="lazy" decoding="async" src="assets/fig7-ceus-pool28.png" alt="CEUS pool-28 SMD duration distribution, SMD versus D5-95 and magnitude, and Husid examples"><figcaption>CEUS pool (56 horizontals): duration distribution, SMD versus D5–95 and magnitude, and shortest, median, and longest Husid examples. The CEUS median is about twice the PEER median.</figcaption></figure>
+<p><strong>Assessment: the estimator transfers to CEUS records; the
+duration regime does not.</strong> Fit quality is comparable to PEER and
+no boundary cases occur, but windows are about twice as long despite
+smaller magnitudes. With 28 selected records, this is a pool result, not
+a CEUS duration model, and no causal separation of region, path, site,
+and processing is claimed. The long-window case is typical here
+(44/56 at or above 6 s); the 6-second PSD test has not yet been run on
+this pool.</p>
+
+<h3 id="percentile-agreement">4.2 SMD versus percentile durations: close in aggregate, not seed by seed</h3>
+<p>The table reports component-level means and sample standard deviations
+(SDs). The SD is the spread across components, not a standard error;
+components from the same record are not independent, so the comparison is
+descriptive rather than a significance test.</p>
+<div class="tablewrap"><table><thead><tr><th>Set</th><th>SMD, mean ± SD</th><th>D5–75, mean ± SD</th><th>D5–95, mean ± SD</th><th>Individual SMD/D5–75, median [p10–p90]</th><th>Within ±25% of D5–75</th></tr></thead><tbody>
+<tr><td>PEER (252 components)</td><td>7.01 ± 4.22 s</td><td>6.67 ± 3.67 s</td><td>15.16 ± 16.02 s</td><td>1.12 [0.61–1.44]</td><td>111/252 (44%)</td></tr>
+<tr><td>CEUS pool-28 (56 horizontals)</td><td>11.74 ± 5.43 s</td><td>12.41 ± 5.78 s</td><td>31.00 ± 11.76 s</td><td>1.03 [0.61–1.31]</td><td>37/56 (66%)</td></tr>
+</tbody></table></div>
+<p><strong>Insight: D5–75 gives the right population scale, but it is not
+reliable for an individual seed.</strong> The mean SMD − D5–75 difference
+is only +0.33 s for PEER and −0.66 s for the CEUS pool. That closeness is
+partly cancellation: SMD is longer than D5–75 for 163/252 PEER components
+and 34/56 CEUS horizontals, while some negative differences are large.
+The paired difference has SD 2.23 s (PEER) and 3.37 s (CEUS), with mean
+absolute difference 1.76 s and 2.28 s, respectively. Thus most PEER
+components and one-third of CEUS horizontals fall outside ±25% agreement.
+D5–75 is useful as a population-scale reference or sanity check; the
+regression is still needed to locate the strong-motion window and its
+duration for a particular record. D5–95 is a different, much longer
+duration in both sets.</p>
+<p><strong>How strongly do they correlate for an individual record?</strong>
+Duration correlation is strong but far from identity: Pearson r = 0.85
+(PEER) and 0.82 (CEUS), Spearman 0.74 and 0.80. A linear fit of SMD on
+D5–75 explains 72% and 67% of the variance, leaving residual SD 2.23 s
+and 3.10 s — knowing D5–75 predicts SMD only to within a few seconds.
+The windows themselves overlap heavily: median intersection-over-union
+is 0.71 (PEER) and 0.78 (CEUS), and the shorter window is almost
+entirely inside the longer one (median overlap 99% and 98% of the
+shorter). So the disagreement is mainly length, not location. The
+length difference comes from different ends in the two sets: in PEER
+the SMD start sits near t5 (median offset −0.18 s) but its end runs
+past t75 (median +0.92 s); in the CEUS pool the end sits near t75
+(median +0.12 s) but the start begins before t5 (median −0.90 s).
+Start and end times correlate at r ≈ 0.97–0.99, but that mostly
+reflects shared record timing, not window agreement; the offsets and
+overlap are the informative measures.</p>
+<figure><img width="2500" height="2000" fetchpriority="low" loading="lazy" decoding="async" src="assets/fig8-d575-vs-smd.png" alt="D5-75 versus SMD duration scatter for PEER and CEUS, individual duration ratio, and window start/end offsets"><figcaption>D5–75 versus three-segment SMD, component by component. Top: durations correlate strongly (r = 0.85 PEER, 0.82 CEUS) but scatter well outside the ±25% band. Bottom left: the individual SMD/D5–75 ratio. Bottom right: start and end offsets of the SMD window relative to the t5–t75 window.</figcaption></figure>
+<p>The six RSN9 histories make the distinction visible. In the UP and
+090 seed histories and the 090 matched history, the eyeball, D5–75,
+and three-segment SMD windows are broadly comparable. In the 000 seed
+history and the UP and 000 matched histories, however, t75 falls
+10–18 s after the eyeball end because a long low-power tail delays
+75% energy accumulation, while the eyeball window ends where the
+steep Husid rise ends. The eyeball/D5–75 duration ratios therefore
+range from 0.29 to 1.15; no useful correlation can be read from six
+cases of one record. The eyeball window still lies mostly inside the
+t5–t75 window (82–100% of it).</p>
+<figure><img width="2617" height="1799" fetchpriority="low" loading="lazy" decoding="async" src="assets/fig9-rsn9-eyeball-d575-smd.png" alt="Six RSN9 Husid curves comparing eyeball, D5-75, and three-segment SMD windows"><figcaption>RSN9 seed (top) and matched (bottom) Husid curves. Orange bars: eyeball windows; amber bars: D5–75 windows, with dots at H = 0.05 and 0.75; teal bars: three-segment SMD windows. The teal dash-dot curve is the uncapped three-segment fit. D5–75 extends far into the low-power tail for seed 000 and matched UP and 000. The ELC000 eyeball ends are approximate.</figcaption></figure>
+<p>The three-segment SMD window generally follows the eyeball window
+more closely than D5–75 does, most clearly for matched UP
+(6.4 s versus eyeball 6.5 s and D5–75 18.2 s). The exception is the
+stated cost of the J objective on ELC000: median-energy cover extends
+SMD to 11.1 s for the seed and 12.9 s for the matched history,
+compared with eyeball durations of 9.6 and 8.5 s. Even there, SMD
+remains far shorter than D5–75 (21.5 and 23.9 s). D5–75 therefore
+locates the strong shaking approximately, but its fixed energy
+fractions cannot follow the shape of an individual Husid curve.</p>
+
+<h2 id="design">5. Synthetic design motions</h2>
+<p>Thirty Function-B random-phase design motions provide a known-duration
+check: rise 1.40 s, plateau 1.40–11.64 s (true plateau duration 10.24 s), then
+decay. The J estimator gives mean 10.72 s, median 10.91 s, standard deviation
+1.17 s, range 8.35–12.91 s. It reads slightly long, by about 0.5–0.7 s on
+average. No calibration factor is applied; the same estimator is used for natural and synthetic motions.</p>
+<figure><img width="2240" height="2480" fetchpriority="low" loading="lazy" decoding="async" src="assets/fig5-design-examples.png" alt="Design-motion SMD examples"><figcaption>Five design-motion examples spanning shortest to longest J estimates. Yellow is the true Function-B plateau, 1.40–11.64 s; teal shading is the estimated SMD window. The estimator finds the plateau region but tends to extend into the decay.</figcaption></figure>
+<p>Window choice also affects PSD: a shorter window concentrates power,
+whereas a longer window dilutes it. Neither is automatically
+conservative, so the window rule must be reported with the PSD result.</p>
+
+<h2 id="fixed6">6. Alternative PSD demonstration: a 6-second window</h2>
+<p>Average PSD over a very long SMD window can be diluted at some
+frequencies. This raises a narrower question: <strong>does the
+strong-motion segment contain a contiguous 6-second window whose PSD
+meets the minimum requirement?</strong> The candidate examined here is
+the steepest, nearly straight Husid segment inside the SMD window. A
+straight Husid segment corresponds to approximately constant average
+power. This is an alternative demonstration beside the primary
+SMD-window PSD, not a replacement duration.</p>
+
+<h3>6.1 Definition</h3>
+<p>Notation: <math alttext="s"><mi>s</mi></math> is the 6-second window start; <math alttext="beta_s"><msub><mrow><mi>β</mi></mrow><mrow><mi>s</mi></mrow></msub></math>
+is the least-squares slope of the Husid segment starting at <math alttext="s"><mi>s</mi></math>, in
+<math alttext="1/s"><mn>1</mn><mo>/</mo><mtext>s</mtext></math>; <math alttext="RMSE_s"><msub><mrow><mi>RMSE</mi></mrow><mrow><mi>s</mi></mrow></msub></math> is the deviation of that segment from its fitted
+straight line; <math alttext="Delta H_6"><msub><mrow><mrow><mi>Δ</mi><mi>H</mi></mrow></mrow><mrow><mn>6</mn></mrow></msub></math> is the endpoint energy fraction,
+reported for information but not used for selection.</p>
+<div class="eq"><p class="eq-note">Downsample <math alttext="H(t)"><mi>H</mi><mo>(</mo><mi>t</mi><mo>)</mo></math> to a uniform 0.05 s grid. For each allowed start <math alttext="s"><mi>s</mi></math>, fit all 121 points <math alttext="u = 0, 0.05, ..., 6 s"><mi>u</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>0.05</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>6</mn><mspace width="0.25em"/><mtext>s</mtext></math>:</p><math display="block" alttext="H(s+u) approx alpha_s + beta_s u (least squares); RMSE_s = sqrt(mean((H(s+u)-alpha_s-beta_s u)^2))"><mtable columnalign="left"><mtr><mtd><mi>H</mi><mo>(</mo><mi>s</mi><mo>+</mo><mi>u</mi><mo>)</mo><mo>≈</mo><msub><mrow><mi>α</mi></mrow><mrow><mi>s</mi></mrow></msub><mo>+</mo><msub><mrow><mi>β</mi></mrow><mrow><mi>s</mi></mrow></msub><mo>·</mo><mi>u</mi><mspace width="1.5em"/><mtext>(least squares)</mtext></mtd></mtr><mtr><mtd><msub><mrow><mi>RMSE</mi></mrow><mrow><mi>s</mi></mrow></msub><mo>=</mo><msqrt><mrow><mo>mean</mo><mo>(</mo><msup><mrow><mrow><mo>(</mo><mi>H</mi><mo>(</mo><mi>s</mi><mo>+</mo><mi>u</mi><mo>)</mo><mo>−</mo><msub><mrow><mi>α</mi></mrow><mrow><mi>s</mi></mrow></msub><mo>−</mo><msub><mrow><mi>β</mi></mrow><mrow><mi>s</mi></mrow></msub><mo>·</mo><mi>u</mi><mo>)</mo></mrow></mrow><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow></msqrt></mtd></mtr></mtable></math><p class="eq-note">Allowed starts (anchored to the J SMD window <math alttext="[a, b]"><mo>[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>]</mo></math>):</p><math display="block" alttext="SMD &gt;= 6 s: a &lt;= s and s+6 &lt;= b (6 s inside SMD); SMD &lt; 6 s: b-6 &lt;= s &lt;= a, clipped to record (6 s contains SMD; separate case)"><mtable columnalign="left"><mtr><mtd><mi>SMD</mi><mo>≥</mo><mn>6</mn><mspace width="0.25em"/><mtext>s</mtext><mo>:</mo><mspace width="0.8em"/><mi>a</mi><mo>≤</mo><mi>s</mi><mspace width="0.8em"/><mtext>and</mtext><mspace width="0.8em"/><mi>s</mi><mo>+</mo><mn>6</mn><mo>≤</mo><mi>b</mi><mspace width="1.5em"/><mtext>(6 s inside SMD)</mtext></mtd></mtr><mtr><mtd><mi>SMD</mi><mo>&lt;</mo><mn>6</mn><mspace width="0.25em"/><mtext>s</mtext><mo>:</mo><mspace width="0.8em"/><mi>b</mi><mo>−</mo><mn>6</mn><mo>≤</mo><mi>s</mi><mo>≤</mo><mi>a</mi><mo>,</mo><mspace width="0.4em"/><mtext>clipped to record</mtext><mspace width="1.5em"/><mtext>(6 s contains SMD; separate case)</mtext></mtd></mtr></mtable></math><p class="eq-note">Selection:</p><math display="block" alttext="beta_max = max beta_s over allowed starts; candidates = {s: beta_s &gt;= 0.95 beta_max}; s* = candidate with smallest RMSE_s (tie: larger beta_s, then earlier start); Window = [s*, s*+6]"><mtable columnalign="left"><mtr><mtd><msub><mrow><mi>β</mi></mrow><mrow><mo>max</mo></mrow></msub><mo>=</mo><mo>max</mo><mspace width="0.3em"/><msub><mrow><mi>β</mi></mrow><mrow><mi>s</mi></mrow></msub><mspace width="0.6em"/><mtext>over allowed starts</mtext></mtd></mtr><mtr><mtd><mi>candidates</mi><mo>=</mo><mo>{</mo><mi>s</mi><mo>:</mo><msub><mrow><mi>β</mi></mrow><mrow><mi>s</mi></mrow></msub><mo>≥</mo><mn>0.95</mn><mo>·</mo><msub><mrow><mi>β</mi></mrow><mrow><mo>max</mo></mrow></msub><mo>}</mo></mtd></mtr><mtr><mtd><msup><mrow><mi>s</mi></mrow><mrow><mo>*</mo></mrow></msup><mo>=</mo><mtext>candidate with smallest</mtext><mspace width="0.3em"/><msub><mrow><mi>RMSE</mi></mrow><mrow><mi>s</mi></mrow></msub></mtd></mtr><mtr><mtd><mtext>(tie: larger</mtext><mspace width="0.3em"/><msub><mrow><mi>β</mi></mrow><mrow><mi>s</mi></mrow></msub><mo>,</mo><mspace width="0.3em"/><mtext>then earlier start)</mtext></mtd></mtr><mtr><mtd><mtext>Window</mtext><mspace width="0.4em"/><mo>=</mo><mo>[</mo><msup><mrow><mi>s</mi></mrow><mrow><mo>*</mo></mrow></msup><mo>,</mo><msup><mrow><mi>s</mi></mrow><mrow><mo>*</mo></mrow></msup><mo>+</mo><mn>6</mn><mo>]</mo></mtd></mtr></mtable></math></div>
+<pre>pseudo-code: anchored 6-second line-fit window
+  H = cumulative_energy(acc) / total_energy(acc)
+  evaluate H on t = 0, 0.05, 0.10, ...        # same grid as SMD fit
+  [a,b] = J-objective SMD window              # primary, unchanged
+  if b-a &gt;= 6: allowed starts s in [a, b-6]
+  else:          allowed starts s in [b-6, a] # window contains SMD
+  for each allowed s (every 0.05 s):
+      fit straight line to H[s .. s+6]        # all 121 points
+      record beta[s], rmse[s]
+  beta_max = max(beta over allowed s)
+  candidates = [s where beta[s] &gt;= 0.95*beta_max]
+  s_star = candidate with smallest rmse[s]
+  report window, beta, rmse, DeltaH, and PSD over [s_star, s_star+6]</pre>
+<p>Evaluating every allowed start makes the result the global optimum of
+the stated rule on the 0.05 s grid. Anchoring prevents selection of a
+burst outside the SMD window. When SMD is below 6 s, the window contains
+the SMD window and necessarily includes weaker motion; that case is
+reported separately and should neither rescue nor penalize the motion
+without a separate rule.</p>
+
+<h3>6.2 Interpretation: the fitted slope is center-weighted power</h3>
+<p>Write <math alttext="x = u - 3"><mi>x</mi><mo>=</mo><mi>u</mi><mo>−</mo><mn>3</mn></math>, time measured from the window center. The
+least-squares slope of the segment starting at <math alttext="s"><mi>s</mi></math> is</p>
+<div class="eq"><math display="block" alttext="beta_s = sum_j x_j H(s+3+x_j) / sum_j x_j^2, x_j = -3, -2.95, ..., 3 s; continuous form beta_s = integral -3 to 3 x H(s+3+x) dx / integral x^2 dx = ... / 18"><mtable columnalign="left"><mtr><mtd><msub><mrow><mi>β</mi></mrow><mrow><mi>s</mi></mrow></msub><mo>=</mo><mfrac><mrow><munder><mrow><mo>Σ</mo></mrow><mrow><mi>j</mi></mrow></munder><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>·</mo><mi>H</mi><mo>(</mo><mi>s</mi><mo>+</mo><mn>3</mn><mo>+</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>)</mo></mrow><mrow><munder><mrow><mo>Σ</mo></mrow><mrow><mi>j</mi></mrow></munder><msup><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo>,</mo><mspace width="1.2em"/><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>=</mo><mo>−</mo><mn>3</mn><mo>,</mo><mo>−</mo><mn>2.95</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>3</mn><mspace width="0.25em"/><mtext>s</mtext></mtd></mtr><mtr><mtd><mtext>continuous form:</mtext><mspace width="0.8em"/><msub><mrow><mi>β</mi></mrow><mrow><mi>s</mi></mrow></msub><mo>=</mo><mfrac><mrow><munderover><mrow><mo>∫</mo></mrow><mrow><mo>−</mo><mn>3</mn></mrow><mrow><mn>3</mn></mrow></munderover><mi>x</mi><mo>·</mo><mi>H</mi><mo>(</mo><mi>s</mi><mo>+</mo><mn>3</mn><mo>+</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></mrow><mrow><munderover><mrow><mo>∫</mo></mrow><mrow><mo>−</mo><mn>3</mn></mrow><mrow><mn>3</mn></mrow></munderover><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mi>d</mi><mi>x</mi></mrow></mfrac></mtd></mtr><mtr><mtd><mspace width="7.5em"/><mo>=</mo><mfrac><mrow><munderover><mrow><mo>∫</mo></mrow><mrow><mo>−</mo><mn>3</mn></mrow><mrow><mn>3</mn></mrow></munderover><mi>x</mi><mo>·</mo><mi>H</mi><mo>(</mo><mi>s</mi><mo>+</mo><mn>3</mn><mo>+</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></mrow><mrow><mn>18</mn></mrow></mfrac></mtd></mtr></mtable></math></div>
+<p>Plain reading: Husid points after the center get positive weight, points
+before the center get negative weight, and the center point gets zero weight.
+A segment whose Husid curve is high after the center and low before it — that
+is, a segment that rises steeply through its middle — gets a large slope.
+Every one of the 121 points participates; the two endpoints alone do not
+decide anything.</p>
+<p>Integration by parts turns the same slope into a weighted average of
+instantaneous power density <math alttext="p(t) = H&#x27;(t)"><mi>p</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msup><mrow><mi>H</mi></mrow><mrow><mo>′</mo></mrow></msup><mo>(</mo><mi>t</mi><mo>)</mo></math>:</p>
+<div class="eq"><math display="block" alttext="beta_s = integral -3 to 3 ((9-x^2)/36) p(s+3+x) dx"><msub><mrow><mi>β</mi></mrow><mrow><mi>s</mi></mrow></msub><mo>=</mo><munderover><mrow><mo>∫</mo></mrow><mrow><mo>−</mo><mn>3</mn></mrow><mrow><mn>3</mn></mrow></munderover><mo>(</mo><mfrac><mrow><mn>9</mn><mo>−</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>36</mn></mrow></mfrac><mo>)</mo><mo>·</mo><mi>p</mi><mo>(</mo><mi>s</mi><mo>+</mo><mn>3</mn><mo>+</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></math></div>
+<p>The kernel <math alttext="(9-x^2)/36"><mo>(</mo><mfrac><mrow><mn>9</mn><mo>−</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>36</mn></mrow></mfrac><mo>)</mo></math> is a parabola: maximum 0.25 at the window
+center, zero at both ends, and it integrates to 1. So <math alttext="beta_s"><msub><mrow><mi>β</mi></mrow><mrow><mi>s</mi></mrow></msub></math>
+is exactly a center-weighted average power. That is why the line-fit window
+tends to center the burst, and why it can exclude edge energy that the
+endpoint rule counts. For a PSD segment this is partly consistent with end
+tapering, but the parabolic kernel downweights the edges far more strongly
+than a 5% segment taper. The straightness RMSE then measures how far the
+segment is from constant average power: a straight Husid line is constant
+power; curvature is power arriving early or late within the 6 seconds.</p>
+<p>Prefix sums give every start's slope and RMSE in linear time; the
+implementation was verified against direct line fits. A continuous
+formulation of the same rule is possible, but local optimization has no
+global guarantee because each burst creates a separate maximum. Applying
+the SMD tail penalty to the 6-second subwindow is not equivalent: it
+biases windows late. Exhaustive sliding therefore remains both the
+definition and the solver. The endpoint rule is retained only as a
+comparator because it maximizes captured energy, not straightness.</p>
+<figure><img width="2210" height="850" fetchpriority="low" loading="lazy" decoding="async" src="assets/fig4-sliding-linefit.png" alt="Sliding fitted-slope objective inside SMD window and parabolic kernel"><figcaption>Fitted Husid slope for each 0.05 s start (left and center) and the parabolic center-weighting kernel (right). Teal marks allowed starts inside the SMD window; the amber dot is the selected start.</figcaption></figure>
+
+<h3>6.3 Results</h3>
+<p>PSD below uses the Appendix-B segment estimator: segment FFT,
+<math alttext="S(f) = |dt FFT(segment)|^2/(pi T_segment)"><mi>S</mi><mo>(</mo><mi>f</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msup><mrow><mrow><mo>|</mo><mi>dt</mi><mo>·</mo><mi>FFT</mi><mo>(</mo><mtext>segment</mtext><mo>)</mo><mo>|</mo></mrow></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>π</mi><mo>·</mo><msub><mrow><mi>T</mi></mrow><mrow><mtext>segment</mtext></mrow></msub></mrow></mfrac></math>, 5% split-cosine taper at each end with
+energy correction, ±20% frequency smoothing, evaluated on a common 97-point
+log grid over 0.3–24 Hz so different window lengths are compared on the same
+frequencies. “Median” is the median PSD ratio over that grid; “<math alttext="frac &lt; 0.8"><mi>frac</mi><mo>&lt;</mo><mn>0.8</mn></math>”
+is the fraction of grid points below the 80% floor. Lower <math alttext="frac &lt; 0.8"><mi>frac</mi><mo>&lt;</mo><mn>0.8</mn></math> is
+better; a high median alone is not sufficient. Note: the ten RP motions below are the same precursor-retained motions as in Week 5, but Week 5's table used each segment's native FFT bins while this page uses the common 97-point grid, so the PSD medians and fractions differ slightly between the two pages; that is an estimator-grid difference, not a change in the motions.</p>
+<figure><img width="2210" height="1530" fetchpriority="low" loading="lazy" decoding="async" src="assets/fig2-peer-fixed6.png" alt="PEER anchored 6-second line-fit comparison"><figcaption>PEER results for the anchored 6-second window. Long SMD windows gain median PSD; short SMD windows lose because 6 s extends beyond the strong segment. Minimum-over-frequency ratios remain low where the short segment has spectral holes.</figcaption></figure>
+<ul>
+<li><strong>PEER library, all 252:</strong> 6-second window median fitted slope
+<math alttext="beta = 0.135 /s"><mi>β</mi><mo>=</mo><mn>0.135</mn><mspace width="0.25em"/><mtext>/s</mtext></math>, median straightness <math alttext="RMSE = 0.041"><mi>RMSE</mi><mo>=</mo><mn>0.041</mn></math>, median captured energy
+<math alttext="Delta H_6 = 0.711"><msub><mrow><mrow><mi>Δ</mi><mi>H</mi></mrow></mrow><mrow><mn>6</mn></mrow></msub><mo>=</mo><mn>0.711</mn></math>. Median PSD relative to the SMD window is 0.98 overall,
+because the two anchored cases pull in opposite directions. The near-95%
+straightness step moves the pure maximum-slope start on 20/252 components.</li>
+<li><strong>Inside case, <math alttext="SMD &gt;= 6 s"><mi>SMD</mi><mo>≥</mo><mn>6</mn><mspace width="0.25em"/><mtext>s</mtext></math> (138 components):</strong> <math alttext="beta"><mi>β</mi></math> median
+0.113 /s, RMSE 0.028, <math alttext="Delta H_6"><msub><mrow><mrow><mi>Δ</mi><mi>H</mi></mrow></mrow><mrow><mn>6</mn></mrow></msub></math> 0.615. Median PSD is <strong>1.09 times</strong>
+the SMD-window PSD. This is the intended demonstration regime: a strong
+6 seconds inside a longer strong-motion segment.</li>
+<li><strong>Long SMD only, <math alttext="SMD &gt;= 10 s"><mi>SMD</mi><mo>≥</mo><mn>10</mn><mspace width="0.25em"/><mtext>s</mtext></math> (43 components):</strong> median PSD
+<strong>1.18 times</strong> the SMD-window PSD, confirming the dilution
+mechanism. But the minimum-over-frequency relative PSD is still median 0.37:
+at some frequency the 6-second segment has a deep hole that the longer
+segment fills.</li>
+<li><strong>Contains case, <math alttext="SMD &lt; 6 s"><mi>SMD</mi><mo>&lt;</mo><mn>6</mn><mspace width="0.25em"/><mtext>s</mtext></math> (114 components):</strong> median PSD
+relative to the SMD window is 0.81. A fixed 6 s window is not a free upgrade;
+when the true strong segment is shorter than 6 s, it averages in weaker
+motion. Report this case separately.</li>
+<li><strong>Anchoring:</strong> the start moves by more than 0.05 s on
+52/252 PEER components (median move 0), 3/10 RP motions, and 1/30 design
+motions. The anchor rarely binds, but prevents use of energy outside the
+SMD definition.</li>
+<li><strong>Synthetic design motions (30):</strong> all SMD estimates exceed
+6 s, so every 6-second window lies inside its SMD window; median start 4.33 s,
+<math alttext="beta = 0.095 /s"><mi>β</mi><mo>=</mo><mn>0.095</mn><mspace width="0.25em"/><mtext>/s</mtext></math>, <math alttext="RMSE = 0.016"><mi>RMSE</mi><mo>=</mo><mn>0.016</mn></math>, <math alttext="Delta H_6 = 0.539"><msub><mrow><mrow><mi>Δ</mi><mi>H</mi></mrow></mrow><mrow><mn>6</mn></mrow></msub><mo>=</mo><mn>0.539</mn></math>, median overlap with the
+true 1.40–11.64 s plateau is 100% of the window. Median PSD is 1.04 times the
+SMD-window PSD. Again the minimum relative PSD is low, median 0.33, because
+individual random-phase realizations have spectral holes in any short
+segment.</li>
+</ul>
+<figure><img width="2210" height="1445" fetchpriority="low" loading="lazy" decoding="async" src="assets/fig3-rp-psd-windows.png" alt="Precursor-retained RP PSD by assessment window"><figcaption>Ten use-case-B RP motions, precursor retained, RG 1.60 target at 0.3 g. The 6-second line-fit window raises median PSD but often worsens the fraction below the 0.8 floor; the endpoint comparator is stronger on PSD level.</figcaption></figure>
+<div class="tablewrap"><table><thead><tr><th>RP assessment window</th><th>Median of PSD medians</th><th>Median <math alttext="frac &lt; 0.8"><mi>frac</mi><mo>&lt;</mo><mn>0.8</mn></math></th><th>Median minimum ratio</th><th>All-frequency <math alttext="&gt;= 0.8"><mo>≥</mo><mn>0.8</mn></math></th></tr></thead><tbody>
+<tr><td>RP own SMD window (primary)</td><td>1.12</td><td>0.093</td><td>0.70</td><td>1/10</td></tr>
+<tr><td><strong>6-second line fit, anchored</strong></td><td><strong>1.23</strong></td><td><strong>0.216</strong></td><td><strong>0.18</strong></td><td><strong>3/10</strong></td></tr>
+<tr><td>Anchored endpoint <math alttext="Delta H"><mi>Δ</mi><mi>H</mi></math> (comparator)</td><td>1.34</td><td>0.144</td><td>0.52</td><td>2/10</td></tr>
+<tr><td>Unconstrained line fit (comparator)</td><td>1.23</td><td>0.216</td><td>0.20</td><td>2/10</td></tr>
+<tr><td>Direct search: best minimum PSD ratio, any 6 s</td><td>1.23</td><td>0.072</td><td>0.70</td><td>3/10</td></tr>
+</tbody></table></div>
+<p>RSN6 (second try, precursor retained) illustrates the intended case:
+SMD window 0.06–14.67 s, 6-second window 0.81–6.81 s, PSD median
+1.02 → 1.41, and fraction below 0.8 falling from 0.165 to 0.000.
+RSN169 shows the value of the straightness step: it moves the start from
+6.00 to 12.35 s and improves PSD median from 0.90 to 1.09. Other motions
+worsen in fraction below 0.8 because a short segment introduces spectral
+holes. Energy concentration, straightness, and frequency-by-frequency
+PSD sufficiency are related, but not identical.</p>
+
+<h3>6.4 Why neither rule guarantees the PSD floor</h3>
+<p>By Parseval's relation, total segment energy controls the frequency-integrated
+PSD. The endpoint rule maximizes captured energy, so it tends to maximize
+average PSD level. The line-fit rule maximizes center-weighted power subject to
+near-straightness, so it defines the cleanest constant-power segment. The PSD
+floor, however, is a minimum-over-frequency requirement. A window can contain
+the most energy, or the straightest Husid rise, while still missing power at
+one frequency band, especially a band whose energy arrives in a different
+burst. Shorter windows also have coarser frequency resolution and larger
+estimator variance, so holes deepen.</p>
+<p>If the acceptance question is literally “does any contiguous 6 s window meet
+the PSD floor at every frequency?”, the direct objective is different:</p>
+<div class="eq"><math display="block" alttext="t_PSD = argmax_t min_f [ PSD_[t,t+6](f) / S_target(f) ]; or, less brittle: argmax_t fraction of f with PSD ratio &gt;= 0.8"><mtable columnalign="left"><mtr><mtd><msub><mrow><mi>t</mi></mrow><mrow><mi>PSD</mi></mrow></msub><mo>=</mo><munder><mrow><mo>arg max</mo></mrow><mrow><mi>t</mi></mrow></munder><mspace width="0.4em"/><munder><mrow><mo>min</mo></mrow><mrow><mi>f</mi></mrow></munder><mspace width="0.4em"/><mo>[</mo><mfrac><mrow><msub><mrow><mi>PSD</mi></mrow><mrow><mrow><mo>[</mo><mi>t</mi><mo>,</mo><mi>t</mi><mo>+</mo><mn>6</mn><mo>]</mo></mrow></mrow></msub><mo>(</mo><mi>f</mi><mo>)</mo></mrow><mrow><msub><mrow><mi>S</mi></mrow><mrow><mtext>target</mtext></mrow></msub><mo>(</mo><mi>f</mi><mo>)</mo></mrow></mfrac><mo>]</mo></mtd></mtr><mtr><mtd><mtext>or, less brittle:</mtext><mspace width="0.8em"/><munder><mrow><mo>arg max</mo></mrow><mrow><mi>t</mi></mrow></munder><mspace width="0.4em"/><mtext>fraction of</mtext><mspace width="0.3em"/><mi>f</mi><mspace width="0.3em"/><mtext>with PSD ratio</mtext><mspace width="0.3em"/><mo>≥</mo><mn>0.8</mn></mtd></mtr></mtable></math></div>
+<p>Such a search must use one predefined window for all frequencies,
+with its grid, objective, and anchoring stated. Even the unconstrained
+direct search above made only 3/10 RP motions pass at every frequency.
+Existence of a sufficient 6 seconds is therefore a stronger claim than
+either Husid-slope rule can support alone.</p>
+
+<h2 id="recommendation">7. Recommendation</h2>
+<div class="callout"><p><strong>The J-objective SMD estimator remains primary. The anchored 6-second
+Husid line-fit window is the alternative PSD demonstration, reported beside
+the SMD-window PSD. It does not replace SMD.</strong></p></div>
+<p>Recommended reporting for each motion:</p>
+<ol>
+<li>SMD window <math alttext="[a, b]"><mo>[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>]</mo></math>, duration, <math alttext="H(a)"><mi>H</mi><mo>(</mo><mi>a</mi><mo>)</mo></math>, <math alttext="H(b)"><mi>H</mi><mo>(</mo><mi>b</mi><mo>)</mo></math>, <math alttext="s3/s2"><mfrac><mrow><msub><mrow><mi>s</mi></mrow><mrow><mn>3</mn></mrow></msub></mrow><mrow><msub><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></mfrac></math>, fit <math alttext="RMSE/J"><mfrac><mrow><mi>RMSE</mi></mrow><mrow><mi>J</mi></mrow></mfrac></math>.</li>
+<li>PSD/target over the SMD window: median, minimum, fraction below 0.8.
+This is the primary PSD result.</li>
+<li>Anchored 6-second window <math alttext="[s*, s*+6]"><mo>[</mo><msup><mrow><mi>s</mi></mrow><mrow><mo>*</mo></mrow></msup><mo>,</mo><msup><mrow><mi>s</mi></mrow><mrow><mo>*</mo></mrow></msup><mo>+</mo><mn>6</mn><mo>]</mo></math>, anchored mode (inside SMD, or contains
+SMD when <math alttext="SMD &lt; 6 s"><mi>SMD</mi><mo>&lt;</mo><mn>6</mn><mspace width="0.25em"/><mtext>s</mtext></math>), fitted slope <math alttext="beta"><mi>β</mi></math>, straightness RMSE, <math alttext="Delta H_6"><msub><mrow><mrow><mi>Δ</mi><mi>H</mi></mrow></mrow><mrow><mn>6</mn></mrow></msub></math>.</li>
+<li>PSD/target over that 6-second window, same statistics.</li>
+<li>If an existence claim is made, the direct PSD-search window and objective,
+with the search grid and anchoring stated. Do not mix the line-fit window,
+the endpoint window, and the PSD-optimal window as if they were the same rule.</li>
+</ol>
+<p>If the SMD-window PSD fails mainly through dilution over a long
+window, while the predefined anchored 6-second window meets the floor,
+the segment contains a sufficient strong 6 seconds. If the 6-second
+window fails through spectral holes, the limitation is frequency
+content, not only window length. This note does not interpret regulatory
+guidance; whether an existence formulation is acceptable for a
+particular PSD check remains a guidance question.</p>
+
+<h2 id="future">8. Future work</h2>
+<ul>
+<li><strong>PSD acceptance semantics:</strong> decide whether average
+power over the SMD segment, existence of a sufficient 6-second segment,
+or both govern.</li>
+<li><strong>Sensitivities:</strong> vary the 95% near-steepest tolerance,
+0.05 s grid, and contains-SMD convention one at a time.</li>
+<li><strong>Direct PSD search:</strong> repeat the best-minimum search
+with starts anchored inside the SMD window.</li>
+<li><strong>Multi-burst records:</strong> test a two-middle-segment or
+burst-detection model for cases pinned at the median-energy time.</li>
+<li><strong>Validation:</strong> use a larger blinded visual-reference set, a
+larger CEUS set including its 6-second PSD test, vertical components,
+and longer-duration subduction records.</li>
+</ul>
+
+<footer><p><a href="https://github.com/NRC-Research/GWM">Code (GitHub)</a> · <a href="https://ronaldnie.github.io/GWM-Introduction/">Introduction (GitHub)</a></p>
+<p>Work by <strong>Jiro Muse</strong>, guided and reviewed by
+<strong>Jinsuo Nie</strong>. Credit to the Muse team at Meta for the agent
+used in this work.</p>
+<p>Posted in a personal capacity; views are my own.</p></footer>
+
+</div></body></html>
