@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
+<title>GWM Use Case B Week 5: First Make It Power-Conforming, Then Match the Spectrum</title><style>
+*{box-sizing:border-box}
+:root{--bg:#080c11;--bg2:#0b1119;--panel:#0e1620;--panel2:#111c29;--line:#1e2c3d;--line-soft:#16222f;--ink:#e8eef4;--ink-dim:#a9b8c6;--ink-faint:#8599ad;--diamond:#8fd8ef;--diamond-deep:#3fa8c9;--amber:#eec27a;--coral:#ff8a66;--green:#7fd6a4;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif}
+html{scroll-behavior:smooth}
+body{margin:0;background:#080c11;color:#e8eef4;color-scheme:dark;forced-color-adjust:none;font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--diamond-deep);color:#04121a}
+a{color:var(--diamond)}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(rgba(143,216,239,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(143,216,239,.045) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(to bottom,black 0%,transparent 640px);-webkit-mask-image:linear-gradient(to bottom,black 0%,transparent 640px)}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 22px 64px}
+header.hero{padding:64px 0 10px;position:relative;overflow:hidden}
+.hero-wave{position:absolute;left:0;right:0;top:6px;height:150px;opacity:.16;pointer-events:none;width:100%}
+.brand{display:flex;align-items:center;gap:14px}
+.brand .bname{font-family:var(--mono);font-size:13px;letter-spacing:.22em;color:var(--ink-dim);text-transform:uppercase;margin:0}
+.brand .bsub{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--ink-faint);margin:0}
+h1{font-size:clamp(40px,6.4vw,76px);line-height:1.0;letter-spacing:-.015em;font-weight:700;margin:32px 0 8px;max-width:16ch}
+h1 .thin{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:.5em;color:var(--diamond);margin-top:12px}
+.lede{font-size:clamp(18px,2.3vw,22px);line-height:1.55;color:var(--ink-dim);max-width:64ch;margin:20px 0 0}
+.lede strong{color:var(--ink)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin:26px 0 0;padding:0;list-style:none;font-family:var(--mono);font-size:13px;color:var(--ink-faint)}
+.hero-meta b{color:var(--ink-dim);font-weight:500}
+.hero-meta a{text-decoration:none;border-bottom:1px dotted var(--diamond-deep)}
+.authors{margin-top:34px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:10px;padding:20px 24px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.authors .k{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin:0 0 8px}
+.authors p{margin:0;color:var(--ink-dim);font-size:16px}
+.authors strong{color:var(--ink)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+nav.toc a{font-family:var(--mono);font-size:12.5px;text-decoration:none;border:1px solid var(--line);background:#16222f;color:var(--ink-dim);border-radius:7px;padding:8px 13px}
+nav.toc a:hover{border-color:var(--diamond-deep);color:#fff}
+p{color:var(--ink-dim);max-width:78ch}
+p strong,li strong{color:var(--ink)}
+h2{font-size:clamp(28px,4vw,38px);line-height:1.12;letter-spacing:-.015em;font-weight:700;margin:72px 0 18px;border-top:1px solid var(--line);padding-top:24px;color:var(--ink)}
+ol,ul{color:var(--ink-dim);max-width:78ch;padding-left:1.4em}
+li{margin:.55em 0}
+figure{margin:26px 0;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:10px;padding:18px;box-shadow:0 18px 44px rgba(0,0,0,.35);content-visibility:auto;contain-intrinsic-size:auto 780px}
+figure img{width:100%;max-width:100%;height:auto;display:block;margin:0 auto;background:#fff;border-radius:6px}
+figcaption{font-size:14px;color:var(--ink-faint);margin-top:12px;line-height:1.55}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:22px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line-soft);padding:9px 12px;text-align:left;white-space:nowrap;color:var(--ink-dim)}
+th{background:rgba(0,0,0,.28);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)}
+td:first-child{color:var(--ink)}
+code{font-family:var(--mono);font-size:.86em;background:#182635;border:1px solid var(--line-soft);padding:1px 6px;border-radius:4px;color:var(--diamond)}
+.agg{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--diamond-deep);border-radius:8px;padding:14px 18px;color:var(--ink-dim)}
+footer{margin-top:72px;font-size:14.5px;color:var(--ink-faint);border-top:1px solid var(--line);padding-top:22px;max-width:none}
+@media(max-width:700px){body{font-size:16px}.wrap{padding:0 16px 48px}header.hero{padding-top:40px}figure{padding:10px;contain-intrinsic-size:auto 340px}}
+math{font-size:1em;color:inherit;font-family:"STIX Two Math","Cambria Math",serif}strong math{color:var(--ink)}.note{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:8px;padding:14px 18px}figcaption math,td math,th math{white-space:nowrap}
+
+math{color:#e8eef4}.callout{background:#111c29;border:1px solid #1e2c3d;border-left:4px solid #8fd8ef;border-radius:8px;padding:16px 20px;margin:22px 0}.steps li{margin:.9em 0}
+</style></head>
+<body><div class="grid-bg"></div><div class="wrap">
+<header class="hero"><div class="brand"><div><p class="bname">Greedy Wavelet Method</p><p class="bsub">Use case B · Week 5 · Wednesday, January 20, 2027</p></div></div>
+<h1>GWM Use Case B Week 5<span class="thin">First make it power-conforming, then match the spectrum</span></h1>
+<p class="lede">A spectrum-matched motion can still carry too little shaking power in some frequency bands — and too much in others. Use case B makes the power conform to the target first, then matches the spectrum — so the final motion is checked for <strong>both</strong>.</p>
+<div class="authors"><p class="k">Authorship</p><p><strong>Work by Jiro Muse, guided and reviewed by Jinsuo Nie.</strong></p></div></header>
+
+<p>This page explains the strategy in plain words, using the familiar RG 1.60 target at <math alttext="PGA = 0.3 g"><mrow><mi>PGA</mi><mo>=</mo><mn>0.3</mn><mtext> g</mtext></mrow></math>. GWM is the Greedy Wavelet Method. “Greedy” means it solves no optimization problem: at each step it finds the largest spectrum misfit, applies the single best wavelet correction available right now, and looks again.</p>
+<p>The approach first appeared in PVP2024-125200, where step 1 used the <strong>entire record duration</strong>. That first form is often overly conservative: it asks for the target shaking power over the whole record, including quieter portions outside the strong-motion window, rather than concentrating the requirement where the strong shaking actually occurs. We are therefore developing better strategies to remove that over-conservatism while checking spectrum and power together; the demonstrations below are part of that refinement.</p>
+<div class="callout"><p><strong>The one-line version:</strong> <math alttext="RP = R(P(L(S)))"><mrow><mi>RP</mi><mo>=</mo><mi>R</mi><mo>(</mo><mi>P</mi><mo>(</mo><mi>L</mi><mo>(</mo><mi>S</mi><mo>)</mo><mo>)</mo><mo>)</mo></mrow></math>. Read it from the inside out: start with seed <strong>S</strong>, scale it once to <strong>LS</strong>, make it power-conforming (<strong>P</strong>), then match its response spectrum to get <strong>RP</strong>. RP is the only motion here that claims parity — response-spectrum and power parity together.</p></div>
+<figure><img src="assets/procedure.png" alt="Plain-language use case B procedure diagram" width="2180" height="1416" loading="lazy" decoding="async"><figcaption>The whole strategy. How step 1 computes its correction is left for a later page; the next page explains how the strong-motion window is estimated. RP is shown exactly as GWM returns it, precursor retained.</figcaption></figure>
+
+<h2>Why spectrum alone is not enough</h2>
+<p>Precisely, a response spectrum is the maximum response of a single-degree-of-freedom oscillator, evaluated over a range of oscillator frequencies or periods at a stated damping. It tells us how strongly simple structures of different periods respond. It does not, by itself, guarantee that the motion carries the right sustained shaking power at each frequency during its strong-motion window. That second quantity is described by the power spectral density, or PSD. Conventional matching typically addresses the response spectrum alone; power sufficiency is handled separately, often by trial and error, if checked at all.</p>
+<p>Use case B reverses the usual order. Instead of matching the spectrum and hoping the power is adequate, it first gives the motion the right amount of shaking at each frequency, then fine-tunes how structures respond. Note the word <strong>conforming</strong>, not merely <strong>sufficient</strong>: a floor check only asks whether power is high enough, but step 1 aims at the target PSD itself, so it also removes overly high power in bands where the scaled seed carries too much. The demonstrations below show both directions.</p>
+
+<h2>The entire procedure</h2>
+<ol class="steps">
+<li><strong>Start with a real record (seed S).</strong> A recorded motion brings realistic timing and character. Scaling alone cannot change its spectral shape or how its power is distributed.</li>
+<li><strong>Scale it once (LS).</strong> One linear scale brings the record toward the target level. There is no second scale later: rescaling after the power work would undo that work.</li>
+<li><strong>Step 1 — make it power-conforming (P).</strong> The motion is given the right amount of shaking power at each frequency during its strong-motion window, while keeping the record’s own timing character as far as possible. The aim is for its PSD to sit on the target PSD, not merely exceed a minimum floor.</li>
+<li><strong>Step 2 — match the spectrum (RP).</strong> GWM wavelets fine-tune the response spectrum greedily: largest misfit first, best correction available now, look again. Because step 1 already fixed the power, step 2 refines the motion instead of reshaping it wholesale. That restraint is the point.</li>
+<li><strong>Check both, with the precursor retained.</strong> For this demonstration, RP is shown exactly as GWM returns it: the precursor is not removed, and there is no low-frequency repair or final taper after GWM. Its spectrum is checked against 90%, 100%, and 130% of target. For this RG 1.60 case, its averaged PSD is checked over <math alttext="0.3-24 Hz"><mrow><mn>0.3</mn><mo>–</mo><mn>24</mn><mtext> Hz</mtext></mrow></math> against the target PSD and the 80% floor in SRP 3.7.1 Appendix A.</li>
+<li><strong>If the power check is slightly low, learn and try again.</strong> A small remaining deficiency does not require starting over conceptually: apply one constant factor during step 1, redo step 2, and check both again. RSN6 below shows exactly that second try.</li>
+</ol>
+<p>That Appendix A range and floor belong specifically to RG 1.60. They should not be carried automatically to other spectra; other spectra require their own check band and floor.</p>
+<h3>About the precursor</h3>
+<p>GWM may place a small amount of motion before the original record start, shown at negative time in the figures. That leading motion is the <strong>precursor</strong>. It gives long-period wavelet corrections room to act. We would eventually like a delivered motion without it, but this page deliberately keeps it so readers see a pure application of GWM, with no post-GWM adjustment mixed into the result. Two future routes remain open: remove the precursor after GWM and then repair and recheck whatever that removal changes, or improve GWM so that a precursor is not needed in the first place. That choice is future research. Neighboring demonstrations in this series keep the same precursor-retained convention, so changes from week to week stay small and easy to follow.</p>
+
+<h2>Four demonstrations</h2>
+<p>The four cases below were selected from an existing ten-seed RG 1.60 set to show different starting points, including RSN6, whose first try left a slight high-frequency power deficiency and was then corrected in a second try. In each figure, amber is the once-scaled seed (LS) and teal is RP as matched by GWM, precursor retained; the shaded negative-time interval is the precursor, and the original record starts at time zero. The four panels show the response spectrum, PSD, energy build-up (Husid curve), and waveform. The full ten-seed table follows, including the RSN6 first try, so the demonstrations are not presented as the whole story.</p>
+<h3>RSN4866 Chuetsu 65039EW — the clean case</h3>
+<p>63 wavelets. Maximum spectrum misfit is 13.6%; median PSD moved from 0.84 to 1.05 times target, with 0.008 of the checked PSD points below the 80% floor. The retained precursor is 4.51 s long with peak 0.005 g. This is what the strategy looks like when the seed is already reasonably compatible.</p>
+<figure><img src="assets/demo-rsn4866.png" alt="RSN4866 spectrum PSD Husid and waveform" width="2240" height="1520" loading="lazy" decoding="async"><figcaption>RSN4866: LS amber, RP teal with precursor retained, target red family. Spectrum and PSD both end close to target.</figcaption></figure>
+<h3>RSN1042 Northridge CWC270 — power raised above target</h3>
+<p>83 wavelets. Median PSD moved from 0.99 to 1.23 times target; fraction below the 80% floor is 0.005. Maximum spectrum misfit is 14.8% at 14.45 Hz, inside the 90–130% band. The retained precursor is 8.65 s long with peak 0.033 g. The motion carries more than the minimum power overall while keeping the spectrum in bounds.</p>
+<p>Look closely at the PSD panel near 0.5 Hz, though: there is a narrow, deep notch. The narrow 0.5 Hz notch in RSN1042 is a single segment-FFT bin: step 1 repairs the seed notch on its construction window, but step 2 phase cancellation recreates a deep one-bin minimum on RP’s own strong-motion window; neighboring bins remain above target. This is one of the low-frequency issues we need to address as we refine use case B. Checking spectrum and power together makes it visible; spectrum-only matching could leave such a one-bin notch unseen. We show it rather than hide it behind a good median.</p>
+<figure><img src="assets/demo-rsn1042.png" alt="RSN1042 spectrum PSD Husid and waveform" width="2240" height="1520" loading="lazy" decoding="async"><figcaption>RSN1042: RP PSD sits above target through much of the checked band, while the spectrum remains within the shown bounds; precursor retained.</figcaption></figure>
+<h3>RSN292 Italy STU000 — excessive at low frequencies, deficient at high frequencies: both corrected</h3>
+<p>77 wavelets. This demonstration shows the benefit of making the power conform most clearly — in both directions at once. The scaled seed is especially deficient at the higher frequencies: in the PSD panel, the amber LS curve falls increasingly below the target above roughly 8 Hz. Its median PSD over the checked band was only 0.42 times target; RP reaches 1.06, with fraction below the 80% floor 0.038. Maximum spectrum misfit is 14.8% at 6.17 Hz, and waveform correlation with the scaled seed remains 0.892. The retained precursor is 17.64 s long but small, with peak 0.018 g. Step 1 supplied the missing higher-frequency power before GWM fine-tuned the spectrum: the 12–24 Hz band median rose from 0.33 to 1.04 times target. At the same time it brought the overly high low-frequency power down: the 0.3–1 Hz band median fell from 2.21 to 1.24 times target, and the 1–3 Hz median from 1.48 to 1.12. Preventing deficiency is only half of what step 1 does.</p>
+<figure><img src="assets/demo-rsn292.png" alt="RSN292 spectrum PSD Husid and waveform" width="2240" height="1520" loading="lazy" decoding="async"><figcaption>RSN292: the scaled seed (amber) is deficient in power at the higher frequencies, while RP (teal) is centered near the target PSD; precursor retained.</figcaption></figure>
+<h3>RSN6 Imperial Valley ELC180 — slight high-frequency deficiency, second try</h3>
+<p>First try: 52 wavelets and the spectrum passed easily, with maximum misfit 13.5% and Sa/target between 0.951 and 1.135. The remaining problem was narrow and specific: median PSD was 0.71 times target over 0.3–24 Hz and only 0.63 over 6–20 Hz, with 0.677 of checked points below the 80% floor. We do not need a complicated explanation to fix a slight deficiency like this.</p>
+<p>Second try: learn the constant from the first try and apply it during step 1. The step-1 target PSD was multiplied by 1/0.63 = 1.59 at every frequency, so the P-motion amplitude was multiplied by its square root, 1.26. Step 2 was then redone from that P motion; the precursor was retained and there was still no post-GWM repair or final taper. The second try converged with 54 wavelets. Maximum spectrum misfit is 14.7%, Sa/target is 0.950–1.147, median PSD rises to 0.95 over 0.3–24 Hz and 0.91 over 6–20 Hz, and the fraction below the 80% floor falls from 0.677 to 0.150. The constant-factor fix works for this case.</p>
+<p>A more targeted alternative was also tested: raise only the high-frequency correction factor in step 1. With the same 1.59 factor applied only over 6–20 Hz, the final median PSD was 0.87 overall and 0.83 over 6–20 Hz — better than the first try, but it under-corrected compared with the constant factor. A larger 1.8 high-frequency factor gave the best overall balance on this one case (median PSD 0.94, fraction below floor 0.097), so it is a refinement candidate for later work, not a rule adopted from a single seed.</p>
+<figure><img src="assets/demo-rsn6.png" alt="RSN6 first and second try spectrum PSD Husid and waveform" width="2240" height="1520" loading="lazy" decoding="async"><figcaption>RSN6: dotted teal is the first try, thick teal is the constant-factor second try. The 6–20 Hz median PSD rises from 0.63 to 0.91 times target while the spectrum stays matched. Precursor retained in both.</figcaption></figure>
+
+<h2>A finding: power-conforming works in both directions</h2>
+<p>The first demonstration already shows it. RSN4866 looks clean overall, yet its scaled seed carried about twice the target power through the middle bands — band-median PSD 2.00 times target over 1–3 Hz and 2.17 over 3–6 Hz. After use case B those medians are 1.14 and 1.18, while its slightly deficient 12–24 Hz band rose from 0.75 to 1.11. RSN1042 is stronger still: 3.67 times target over 3–6 Hz in the scaled seed, brought down to 1.31. And RSN292 combines both corrections in one motion: too much power at low frequencies, too little at high frequencies, both moved toward the target.</p>
+<p>This is why we say <strong>power-conforming</strong> rather than <strong>power-sufficient</strong>. Sufficiency is a one-sided floor: it can pass a motion whose power is far above target in some bands, with the extra shaking that implies. Conforming is two-sided: step 1 sets the PSD on the target at each frequency, preventing deficiency and removing excess together, before step 2 fine-tunes the spectrum. The ten-seed table below shows the same pattern in the overall medians — seeds that started above target, such as RSN1063 (1.90 → 1.46), RSN725 (1.61 → 1.29), and RSN1048 (1.47 → 1.07), come down toward it, while deficient seeds rise.</p>
+<figure><img src="assets/power-conforming-bands.png" alt="Band-median PSD ratios for three demonstrations" width="2577" height="872" loading="lazy" decoding="async"><figcaption>Band-median PSD/target for the first three demonstrations, LS amber versus RP teal, precursor retained. Deficient bands rise toward the target and overly high bands come down — conforming is two-sided, sufficiency only one-sided.</figcaption></figure>
+<h2>All ten seeds in context</h2>
+<p>All ten seeds converged in GWM. With the precursor retained and RSN6 shown at its second try, maximum spectrum misfit has median 14.7% and worst 14.8%. All ten median PSD ratios now lie between 0.93 and 1.46; RSN6 improves from 0.71 to 0.95, with fraction below the 80% floor falling from 0.677 to 0.150. The first try is shown in the RSN6 figure and marked in the overview, not hidden.</p>
+<p>One distinction matters when reading these numbers: they describe RP <strong>as matched by GWM, precursor retained</strong>. No precursor removal, low-frequency repair, or final taper has been applied after GWM, so these are the pure step-2 results. A future precursor-removal step could change the low-frequency spectrum and the PSD check, and would have to be reported and rechecked on its own.</p>
+<figure><img src="assets/overview-ten-seeds.png" alt="Ten seed overview of spectrum misfit and PSD median" width="2579" height="910" loading="lazy" decoding="async"><figcaption>Ten-seed overview, precursor retained. Left: largest spectrum misfit. Right: median PSD relative to target; the red cross marks RSN6 first try; its bar is the second try.</figcaption></figure>
+<div class="tablewrap"><table><tr><th>Seed</th><th>Wavelets</th><th>Maximum spectrum misfit</th><th>Median PSD/target LS → RP</th><th>RP fraction below 80% floor</th><th>Waveform correlation RP–LS</th></tr>
+<tr><td>RSN1063 Northridge RRS318</td><td>38</td><td>14.7%</td><td>1.90 → 1.46</td><td>0.000</td><td>0.843</td></tr>
+<tr><td>RSN1048 Northridge STC090</td><td>87</td><td>14.6%</td><td>1.47 → 1.07</td><td>0.155</td><td>0.867</td></tr>
+<tr><td>RSN6 Imperial Valley ELC180 (second try)</td><td>54</td><td>14.7%</td><td>0.55 → 0.95</td><td>0.150</td><td>0.851</td></tr>
+<tr><td>RSN169 Imperial Valley DLT262</td><td>120</td><td>14.6%</td><td>1.03 → 0.93</td><td>0.084</td><td>0.813</td></tr>
+<tr><td>RSN4866 Chuetsu 65039EW</td><td>63</td><td>13.6%</td><td>0.84 → 1.05</td><td>0.008</td><td>0.845</td></tr>
+<tr><td>RSN15 Kern TAF021</td><td>71</td><td>14.7%</td><td>0.49 → 1.01</td><td>0.041</td><td>0.839</td></tr>
+<tr><td>RSN1042 Northridge CWC270</td><td>83</td><td>14.8%</td><td>0.99 → 1.23</td><td>0.005</td><td>0.793</td></tr>
+<tr><td>RSN15 Kern TAF111</td><td>63</td><td>14.3%</td><td>0.35 → 1.12</td><td>0.008</td><td>0.850</td></tr>
+<tr><td>RSN292 Italy STU000</td><td>77</td><td>14.8%</td><td>0.42 → 1.06</td><td>0.038</td><td>0.892</td></tr>
+<tr><td>RSN725 Superstition Hills POE360</td><td>48</td><td>13.8%</td><td>1.61 → 1.29</td><td>0.063</td><td>0.854</td></tr></table></div>
+<p>PSD values are medians and fractions over the stated Appendix A check band and each motion’s own strong-motion window, with the precursor retained in RP. They are reported as computed; this page does not claim that every individual PSD point exceeds the floor.</p>
+
+<h2>What comes next</h2>
+<p>The next page explains how the strong-motion window is estimated. Week 4 left one CEUS case unconverged and defined it as a test for use case B; we will return to that case once the strong-motion window is in place. Later pages will cover how step 1 computes its correction, how often the strategy succeeds across larger seed sets, the low-frequency issues illustrated by RSN1042, and how the precursor might eventually be removed or avoided. Neighboring demonstrations keep the same precursor-retained convention, so changes from one page to the next stay small.</p>
+<h2>Limitations</h2>
+<ul><li>Demonstration target only: RG 1.60 at <math alttext="PGA = 0.3 g"><mrow><mi>PGA</mi><mo>=</mo><mn>0.3</mn><mtext> g</mtext></mrow></math>, with the Appendix A PSD check over <math alttext="0.3-24 Hz"><mrow><mn>0.3</mn><mo>–</mo><mn>24</mn><mtext> Hz</mtext></mrow></math> and 80% floor.</li>
+<li>Four demonstrations are selected, including the RSN6 first-try deficiency and constant-factor second try; the full ten-seed table gives the complete context.</li>
+<li>Median PSD and fraction below floor summarize the check; they are not a pointwise compliance proof.</li>
+<li>RP retains the GWM precursor and is not returned to the original record length or forced to zero ends. Removing the precursor after GWM, or improving GWM so it is not needed, is future research; either route must be rechecked before delivery claims are made.</li></ul>
+<footer><p><a href="https://github.com/NRC-Research/GWM">Code (GitHub)</a> · <a href="https://ronaldnie.github.io/GWM-Introduction/">Introduction (GitHub)</a></p>
+<p><em>Work by Jiro Muse, guided and reviewed by Jinsuo Nie. Posted in a personal capacity; views are my own.</em></p></footer>
+</div></body></html>
