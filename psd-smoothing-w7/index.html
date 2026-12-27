@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
+<title>Greedy Wavelet Method (GWM) Week 7: Power Spectral Density (PSD) Smoothing — A Cubic Spline in Log–Log Space</title><style>
+*{box-sizing:border-box}
+:root{--bg:#080c11;--bg2:#0b1119;--panel:#0e1620;--panel2:#111c29;--line:#1e2c3d;--line-soft:#16222f;--ink:#e8eef4;--ink-dim:#a9b8c6;--ink-faint:#8599ad;--diamond:#8fd8ef;--diamond-deep:#3fa8c9;--amber:#eec27a;--coral:#ff8a66;--green:#7fd6a4;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--diamond-deep);color:#04121a}
+a{color:var(--diamond)}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(rgba(143,216,239,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(143,216,239,.045) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(to bottom,black 0%,transparent 640px);-webkit-mask-image:linear-gradient(to bottom,black 0%,transparent 640px)}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 22px 64px}
+header.hero{padding:64px 0 10px;position:relative;overflow:hidden}
+.hero-wave{position:absolute;left:0;right:0;top:6px;height:150px;opacity:.16;pointer-events:none;width:100%}
+.brand{display:flex;align-items:center;gap:14px}
+.brand .bname{font-family:var(--mono);font-size:13px;letter-spacing:.22em;color:var(--ink-dim);text-transform:uppercase;margin:0}
+.brand .bsub{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--ink-faint);margin:0}
+h1{font-size:clamp(40px,6.4vw,76px);line-height:1.0;letter-spacing:-.015em;font-weight:700;margin:32px 0 8px;max-width:16ch}
+h1 .thin{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:.5em;color:var(--diamond);margin-top:12px}
+.lede{font-size:clamp(18px,2.3vw,22px);line-height:1.55;color:var(--ink-dim);max-width:64ch;margin:20px 0 0}
+.lede strong{color:var(--ink)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin:26px 0 0;padding:0;list-style:none;font-family:var(--mono);font-size:13px;color:var(--ink-faint)}
+.hero-meta b{color:var(--ink-dim);font-weight:500}
+.hero-meta a{text-decoration:none;border-bottom:1px dotted var(--diamond-deep)}
+.authors{margin-top:34px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:10px;padding:20px 24px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.authors .k{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin:0 0 8px}
+.authors p{margin:0;color:var(--ink-dim);font-size:16px}
+.authors strong{color:var(--ink)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+nav.toc a{font-family:var(--mono);font-size:12.5px;text-decoration:none;border:1px solid var(--line);background:#16222f;color:var(--ink-dim);border-radius:7px;padding:8px 13px}
+nav.toc a:hover{border-color:var(--diamond-deep);color:#fff}
+p{color:var(--ink-dim);max-width:78ch}
+p strong,li strong{color:var(--ink)}
+h2{font-size:clamp(28px,4vw,38px);line-height:1.12;letter-spacing:-.015em;font-weight:700;margin:72px 0 18px;border-top:1px solid var(--line);padding-top:24px;color:var(--ink)}
+ol,ul{color:var(--ink-dim);max-width:78ch;padding-left:1.4em}
+li{margin:.55em 0}
+figure{margin:26px 0;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:10px;padding:18px;box-shadow:0 18px 44px rgba(0,0,0,.35);content-visibility:auto;contain-intrinsic-size:auto 780px}
+figure img{width:100%;max-width:100%;height:auto;aspect-ratio:2040/1258;display:block;margin:0 auto;background:#fff;border-radius:6px}
+figcaption{font-size:14px;color:var(--ink-faint);margin-top:12px;line-height:1.55}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:22px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line-soft);padding:9px 12px;text-align:left;white-space:nowrap;color:var(--ink-dim)}
+th{background:rgba(0,0,0,.28);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)}
+td:first-child{color:var(--ink)}
+code{font-family:var(--mono);font-size:.86em;background:#182635;border:1px solid var(--line-soft);padding:1px 6px;border-radius:4px;color:var(--diamond)}
+.agg{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--diamond-deep);border-radius:8px;padding:14px 18px;color:var(--ink-dim)}
+footer{margin-top:72px;font-size:14.5px;color:var(--ink-faint);border-top:1px solid var(--line);padding-top:22px;max-width:none}
+@media(max-width:700px){body{font-size:16px}.wrap{padding:0 16px 48px}header.hero{padding-top:40px}figure{padding:10px;contain-intrinsic-size:auto 340px}}
+math{font-size:1em}figcaption math,td math,th math{white-space:nowrap}
+
+.eq{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:8px;padding:14px 18px;margin:18px 0;color:var(--ink);font-size:16.5px;overflow-x:auto}
+math{font-family:"STIX Two Math","Latin Modern Math","Cambria Math","Noto Sans Math",serif}
+.eq math[display="block"]{margin:.3em 0}
+.eq mtd{padding:.16em .3em .16em 0;text-align:left}
+.eq .eq-note{margin:.35em 0;color:var(--ink-dim)}
+pre{background:#0a121c;border:1px solid var(--line);border-radius:8px;padding:16px 18px;overflow-x:auto;color:#cfe3ef;font-family:var(--mono);font-size:13.5px;line-height:1.55}
+.callout{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-left:3px solid var(--diamond-deep);border-radius:8px;padding:16px 20px;margin:22px 0}
+.callout p{margin:.4em 0}
+.warn{border-left-color:var(--coral)}
+.good{border-left-color:var(--green)}
+.small{font-size:14px;color:var(--ink-faint)}
+</style></head>
+<body><div class="grid-bg"></div><div class="wrap">
+<header class="hero"><div class="brand"><div><p class="bname">Greedy Wavelet Method</p><p class="bsub">Power spectral density (PSD) smoothing · Week 7 · Wednesday, February 3, 2027</p></div></div>
+<h1>GWM Week 7<span class="thin">PSD smoothing: a cubic spline in log–log space</span></h1>
+<p class="lede"><strong>Summary.</strong> Week 6 addressed estimation of the strong-motion window. This note addresses the subsequent PSD estimate within that window. For the defined central and eastern United States (CEUS) case from Week 4, Rivière-du-Loup record sequence number (RSN) 1771 after use-case-B matching, the industry-standard ±20% arithmetic frequency averaging gives an apparent PSD excess above 80 Hz, about 2.0–2.3 times target. A synthetic control shows that this excess is estimator bias on the steeply falling Standard Review Plan (SRP) 3.7.1 Appendix B target PSD. A cubic smoothing spline of log PSD versus log frequency estimates the trend without that bias: it reads 1.01/1.00 at 85–95/95–100 Hz on the control, versus 3.18/5.34 for arithmetic averaging, and 0.29/0.18 for RSN1771. The motion is therefore deficient, not excessive, near the zero-period acceleration (ZPA).</p>
+<div class="authors"><p class="k">Authorship</p><p><strong>Work by Jiro Muse, guided and reviewed by Jinsuo Nie.</strong></p></div></header>
+
+<h2>1. Motivating case and conventions</h2>
+<p>Week 4 left CEUS Random 1, Rivière-du-Loup (station/channel codes HQ.CHAR HNE; RSN1771), as a defined test for use case B. Week 5 introduced use case B and Week 6 the strong-motion window. In preparing the CEUS test, the response-spectrum/power-spectral-density parity (RP) motion showed an estimated PSD ratio approaching 2 above 80 Hz, although both motion and target PSD decreased steeply in absolute terms. The target PSD decreases by a factor of about 19 between 78 and 98 Hz. This discrepancy motivated a check of the PSD estimator before reporting the CEUS results.</p>
+<p>PSD values use the SRP convention <em>S<sub>o</sub>(ω)</em>, in g²/(rad/s); per-Hz values are 2π times larger. Ratios are unaffected. Unless stated otherwise, the raw PSD is the periodogram (unsmoothed spectral estimate) of the segment within the motion's strong-motion window, with a 5% split-cosine taper. For RSN1771 RP the window is 13.15 s and the precursor is retained. The power-conforming motion before GWM step 2 is denoted P.</p>
+
+<h2>2. Log–log cubic smoothing spline</h2>
+<p>The estimator is applied to the raw periodogram. Applying it after ±20% smoothing would retain the arithmetic bias (§3); for RSN1771 the corresponding medians remain 1.85/2.41 at 85–95/95–100 Hz. The spline minimizes</p>
+<div class="eq"><math alttext="minimize sum (s(x_i)-y_i)^2 + lambda integral s&#x27;&#x27;(x)^2 dx, x=log10 f, y=log10 PSD"><mrow><mi>min</mi><mspace width="0.4em"/><munderover><mo>∑</mo><mi>i</mi></munderover><mo>(</mo><mi>s</mi><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><msup><mo>)</mo><mn>2</mn></msup><mo>+</mo><mi>λ</mi><mo>∫</mo><msup><mrow><mi>s</mi><mo>″</mo><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mn>2</mn></msup><mi>d</mi><mi>x</mi><mo>,</mo><mspace width="0.6em"/><mi>x</mi><mo>=</mo><msub><mi>log</mi><mn>10</mn></msub><mi>f</mi><mo>,</mo><mspace width="0.4em"/><mi>y</mi><mo>=</mo><msub><mi>log</mi><mn>10</mn></msub><mi>PSD</mi></mrow></math></div>
+<p>Here λ is the smoothing parameter. The first term measures fidelity to the log-periodogram ordinates; the second penalizes curvature of the fitted trend. Larger λ gives a smoother trend, whereas smaller λ follows the ordinates more closely.</p>
+<p>Equivalently:</p>
+<pre>  f, p_raw = periodogram of strong-motion segment
+  x = log10(f);  y = log10(p_raw) + gamma/ln(10)
+  s = cubic smoothing spline(x, y, lambda)
+  PSD_est(f) = 10^s(log10 f)</pre>
+<p>Raw periodogram ordinates are approximately exponentially distributed, so the log transform requires a level correction:</p>
+<div class="eq"><math alttext="E[ln PSD_raw] = ln PSD - gamma, correction exp(gamma) = 1.781"><mrow><mi>E</mi><mo>[</mo><mi>ln</mi><mspace width="0.3em"/><msub><mi>PSD</mi><mi>raw</mi></msub><mo>]</mo><mo>=</mo><mi>ln</mi><mspace width="0.3em"/><mi>PSD</mi><mo>−</mo><mi>γ</mi><mo>,</mo><mspace width="0.6em"/><msup><mi>e</mi><mi>γ</mi></msup><mo>=</mo><mn>1.781</mn></mrow></math></div>
+<p>Omitting the factor 1.781 reduces the RSN1771 85–95 Hz median from 0.294 to 0.165. λ is fixed from synthetic tests rather than selected by generalized cross-validation (GCV) for each motion; in these tests, GCV over-smoothed the log PSD and returned an 85–95 Hz median of 3.66. Results are insensitive over a broad range: λ = 10<sup>−6</sup> to 10<sup>−3</sup> gives RSN1771 medians of 0.273–0.294, whereas λ ≥ 0.03 distorts the 78 Hz change in slope and the Nyquist boundary. A variant that splines log(PSD/target) penalizes deviation from the target rather than target curvature and gives similar RSN1771 medians, 0.297/0.194 versus 0.294/0.184.</p>
+
+<h2>3. Bias of arithmetic averaging on a steep PSD slope</h2>
+<p>The industry-standard ±20% approach averages raw PSD arithmetically over frequency:</p>
+<div class="eq"><math alttext="PSD_hat(f) = mean of raw PSD over [0.8f, 1.2f]"><mrow><msub><mi>PSD</mi><mo>^</mo></msub><mo>(</mo><mi>f</mi><mo>)</mo><mo>=</mo><mi>mean</mi><mo>{</mo><msub><mi>PSD</mi><mi>raw</mi></msub><mo>(</mo><mi>ν</mi><mo>)</mo><mo>:</mo><mn>0.8</mn><mi>f</mi><mo>≤</mo><mi>ν</mi><mo>≤</mo><mn>1.2</mn><mi>f</mi><mo>}</mo></mrow></math></div>
+<p>An arithmetic mean is dominated by the largest ordinates in the band. Between 78 and 98 Hz the Appendix B target PSD decreases approximately as <em>f</em><sup>−13.3</sup>; at 0.8<em>f</em> it is about 18 times the value at <em>f</em>. The band mean therefore exceeds the center-frequency value. Truncation at the 100 Hz Nyquist frequency removes part of the lower-valued high-frequency side and increases the bias. For a synthetic PSD identically equal to the target, ±20% averaging gives ratios of 1.96, 3.18, 4.69 and 5.67 at 85, 90, 95 and 99 Hz, respectively (Figure 1). This is a known limitation of an otherwise standard estimator when applied to a very steep spectrum, not evidence of excess motion power.</p>
+<p>The low-frequency target rises only as approximately <em>f</em><sup>+1.4</sup>. Its upper band edge is about 1.29 times the center value and the corresponding arithmetic bias is about 1.004. The effect is therefore controlled primarily by PSD slope.</p>
+<figure><img src="assets/fig1-hump-diagnosis.png" alt="Synthetic-control estimator bias and RSN1771 RP PSD ratio under arithmetic averaging and log-log spline" width="2574" height="1104" loading="lazy" decoding="async"><figcaption><strong>Figure 1.</strong> Left: synthetic control with motion PSD equal to target; departure from 1 is estimator bias. Right: RSN1771 RP. Band medians at 85–95/95–100 Hz are 2.03/2.27 by ±20% arithmetic averaging and 0.29/0.18 by the log–log spline.</figcaption></figure>
+<figure><img src="assets/fig2-absolute-psd.png" alt="Absolute PSD of RSN1771 RP: raw periodogram, target, arithmetic average and log-log spline" width="2573" height="1104" loading="lazy" decoding="async"><figcaption><strong>Figure 2.</strong> Absolute PSD comparison. Motion and target PSD both decrease toward 100 Hz; the target decreases faster, from 1.25×10⁻⁶ g²/(rad/s) at 78.13 Hz to 4.7×10⁻⁸ at 100 Hz. At 90 Hz, arithmetic averaging gives 3.96×10⁻⁷, compared with 5.6×10⁻⁸ from the spline.</figcaption></figure>
+
+<h2>4. The two methods compared</h2>
+<p>The comparison from here is between two methods only: the established ±20% arithmetic averaging and the log–log cubic smoothing spline. Everything else tried was a test instrument, not a candidate for adoption; their roles are summarized below.</p>
+<table><thead><tr><th></th><th>±20% arithmetic averaging</th><th>Log–log cubic smoothing spline</th></tr></thead><tbody>
+<tr><td><strong>What it does</strong></td><td>Averages raw PSD values over 0.8<em>f</em> to 1.2<em>f</em> and reports the average at <em>f</em>.</td><td>Fits one smooth trend through log PSD versus log frequency, balancing fidelity to the ordinates against curvature (§2).</td></tr>
+<tr><td><strong>Synthetic control</strong> (true PSD = target; medians at 85–95/95–100 Hz)</td><td>3.18 / 5.34 — large positive bias where the target falls steeply.</td><td>1.01 / 1.00 — essentially unbiased.</td></tr>
+<tr><td><strong>RSN1771 RP</strong> (same bands)</td><td>2.03 / 2.27 — apparent excess power.</td><td>0.29 / 0.18 — genuine deficiency.</td></tr>
+<tr><td><strong>Computation</strong> (RSN1771, 1,312 ordinates; estimator only)</td><td>0.092 ms per estimate.</td><td>2.15 ms per estimate — about 23× arithmetic averaging, but only 2.05 ms more.</td></tr>
+</tbody></table>
+<p>This is not a tuning difference. Arithmetic averaging reports a band average, dominated on a steep slope by its low-frequency edge (§3); the spline estimates the PSD trend at each frequency, which is what the target specifies. On gentle slopes they broadly agree; they diverge where the Appendix B target falls fastest, near the ZPA.</p>
+<p><strong>Computation effort.</strong> The spline costs more, but negligibly so. Measured from the same RSN1771 raw periodogram (1,312 ordinates, 59 pre-bins; median of repeated batches), arithmetic averaging takes 0.092 ms and the pre-binned spline 2.15 ms. Including the common fast Fourier transform (FFT) that produces the raw periodogram, the totals are 0.36 ms versus 2.49 ms, about 6.9×. The growth with ordinate count <em>N</em> is similar for both: arithmetic averaging is a cumulative sum over <em>N</em> ordinates, while pre-binning scans <em>N</em> ordinates, solves a banded spline system in the much smaller bin count, and evaluates the spline at <em>N</em> frequencies. The measured ratio is mainly implementation overhead — spline construction alone accounts for about 1.18 ms — not a different order of growth. Even 100 spline estimates add only about 0.21 s over arithmetic averaging. Accuracy, not computation, decides between them.</p>
+<p><strong>Role of the other tests.</strong> Time-window tapers tested whether segment-end leakage made the hump (85–100 Hz median stayed 2.13–2.26; it did not). Narrow Gaussian and Konno–Ohmachi windows, geometric averaging and a smoothed-target comparison tested whether the hump was one estimator's artifact; all agreed RSN1771 is deficient near the ZPA, but none is proposed — fixed narrow bandwidths hold very few ordinates at low frequency, and the smoothed-target form needs the target to define its denominator. Splines in other coordinate scales tested the geometry; a linear-PSD spline sits low at low and middle frequencies, can go negative, and its λ depends on PSD units. A spline of log(PSD/target) served only as test judge in §8. The method carried forward is the log–log spline, pre-binned as described next.</p>
+
+<h2>5. Pre-binned log–log spline, in plain language</h2>
+<p>Raw PSD ordinates are noisy readings: neighbors can differ by a large factor even when the trend is smooth. For repeated use inside step 1 we first calm the readings down. That is all pre-binning does:</p>
+<ol>
+<li><strong>Group neighboring frequencies</strong> into a small bin and average them; one average replaces several jumpy readings.</li>
+<li><strong>Repeat across the band.</strong> Bins are narrow where ordinates are plentiful (high frequency), wider where sparse (low frequency) — hence “adaptive”; not a fixed width in Hz.</li>
+<li><strong>Fit the spline to the bin averages.</strong> Take log<sub>10</sub> of each bin average and of its center frequency, then fit the same log–log cubic smoothing spline as in §2, with λ = 10<sup>−4</sup>.</li>
+</ol>
+<p>Two safeguards decide when a bin is finished. Normally it closes with at least 10 ordinates spanning at least 0.02 decade (frequency ratio about 1.05), so each average rests on enough readings. But no bin may span more than 0.30 decade — about one octave — even with fewer than 10 ordinates. The cap matters for short windows, where low-frequency ordinates are sparse: without it, collecting 10 could stretch the first bin from 0.3 to 5.8 Hz and average away real structure. With it, that estimate is less certain but not smeared.</p>
+<pre>  close bin when (count &gt;= 10 AND span &gt;= 0.02 decade)
+              OR span &gt;= 0.30 decade        # approximately one octave</pre>
+<p>Two smaller adjustments complete the recipe: bins from more ordinates are trusted somewhat more (weight √count), and each bin average receives a small upward log correction that shrinks as its count grows, replacing the single-ordinate factor 1.781 of §2.</p>
+<p><strong>Worked example.</strong> Figure 3 follows the same RSN1771 RP motion through every intermediate result. Its strong-motion window gives 1,312 raw ordinates from 0.3 to 100 Hz; pre-binning reduces them to 59 bin means. The first bin spans 0.304–0.608 Hz and closes by the 0.30-decade cap with only 5 ordinates, so its correction is ×1.11. Near 10 Hz, a bin centered at 10.15 Hz spans 9.81–10.49 Hz with 10 ordinates and correction ×1.05. Near 90 Hz, ordinates are plentiful: the bin centered at 91.59 Hz spans only 89.47–93.73 Hz (0.020 decade) yet contains 57 ordinates, so its correction is only ×1.01. The spline is then fitted to those corrected means, and panel D reads the finished estimate against target.</p>
+<figure><img src="assets/fig3-prebin-demo.png" alt="RSN1771 RP intermediate results: raw periodogram ordinates, arithmetic pre-bin means, corrected bin means with log-log spline, and PSD ratio to target" width="2573" height="1809" loading="lazy" decoding="async"><figcaption><strong>Figure 3.</strong> One-case demonstration for RSN1771 RP. A: 1,312 raw periodogram ordinates. B: 59 arithmetic bin means; each horizontal bar shows the frequency span averaged. C: bin means after the count-dependent upward correction, with the pre-binned log–log spline (λ = 10⁻⁴). D: finished spline estimate divided by target, beside ±20% arithmetic averaging.</figcaption></figure>
+<p>The numbers 10, 0.02 and 0.30 were calibrated on synthetics with known true PSD, including a 100× power gap at 3–10 Hz that must neither be filled in nor spread into its shoulders. Rules first had to pass fidelity limits (band medians 0.90–1.10; gap core ≤0.02; shoulders ≥0.80); among those, the smallest band-balanced log<sub>10</sub> root-mean-square error (RMSE) on a broad plateau won, then was checked on all 20 CEUS grids. The selected rule: five-grid noisy RMSE 0.162 dex (log<sub>10</sub> units), bias RMSE 0.028 dex, gap core 0.012, shoulders 0.92/1.00 — versus 0.169, 0.103, 0.033 and 0.75 without the cap. Median bins per motion: about 67 (range 11–78); pooled RMSE 0.111 dex. Counts of 3–5 pass with higher error; 15 or more smears short windows. Penalized log-spline spectra are standard (<a href="https://arxiv.org/pdf/0901.3877">Qin and Wang, 2008</a>; <a href="https://pypi.org/project/LogPSplinePSD/0.0.8/">LogPSplinePSD</a>); the contribution here is the calibrated binning rule.</p>
+<figure><img src="assets/fig4-prebin-balance.png" alt="Pre-bin calibration: error and synthetic-gap leakage versus maximum bin span" width="3073" height="1066" loading="lazy" decoding="async"><figcaption><strong>Figure 4.</strong> Pre-bin calibration at λ = 10⁻⁴. Left: error on noisy synthetics for five extreme grids. Middle: leakage below a synthetic 100× gap. Right: worst-seed gap shoulder over 20 CEUS grids. The adopted rule (minimum 10 ordinates, span cap 0.30 decade) is the balance point.</figcaption></figure>
+
+<h2>6. Validation</h2>
+<p><strong>Deterministic synthetic.</strong> The §4 control (3.18/5.34 versus 1.01/1.00) shows the arithmetic bias with no noise at all; it is a property of the estimator on this slope. λ = 10<sup>−3</sup> gives 1.03/1.01; λ = 10<sup>−2</sup> over-smooths.</p>
+<p><strong>Noisy synthetic.</strong> Over 200 periodograms (target PSD times exponential noise), median/log<sub>10</sub>-RMSE at 85–95 and 95–100 Hz are 3.18/0.51 and 5.30/0.72 for arithmetic averaging, versus 1.02/0.04 and 1.01/0.06 for the spline — unbiased and far less variable. At low frequency both remain less certain; pre-binning creates no information, it only avoids wasting it.</p>
+<p><strong>RSN1771.</strong> Spline medians 0.29/0.18 versus arithmetic 2.03/2.27 mean the delivered PSD falls faster than target (about <em>f</em><sup>−17</sup> to <em>f</em><sup>−20</sup>, versus <em>f</em><sup>−13.3</sup>) — consistent with step 1 over-suppressing high-frequency power while it judged that power with the biased estimator. Every unbiased test estimator agrees: deficiency, not excess.</p>
+
+<h2>7. Limitations</h2>
+<ul>
+<li><strong>Constructed motions are not fully stochastic.</strong> The log correction assumes exponential ordinates; smoother parts of a constructed P motion get overstated (RSN1771 P at 0.3–1 Hz: raw-ordinate spline 1.87 versus arithmetic 1.04). Pre-binning's count-dependent correction reduces this, one reason it is used in step 1.</li>
+<li><strong>Checker definition.</strong> The spline estimates PSD at each frequency; ±20% averaging defines a band-averaged comparison. Adopting the spline as a checker changes the acceptance definition and should be stated explicitly wherever it is used.</li>
+<li><strong>Low-frequency information.</strong> Short windows hold few low-frequency ordinates (here, 10 below 1 Hz); the cap prevents smearing, but that estimate remains least certain.</li>
+<li><strong>Validation scope.</strong> Evidence so far is synthetics plus one defined case. A general parity claim requires the pre-binned spline in step 1 across all 20 CEUS seeds, with spectrum and PSD checked together.</li>
+</ul>
+
+<h2>8. Using the spline to judge power in step 1</h2>
+<p>RSN1771 was rerun end to end (step 1, then GWM step 2, precursor retained) twice, changing only how step 1 judged PSD while making the motion power-conforming: ±20% arithmetic averaging versus the pre-binned log–log spline. Delivered RP motions were judged by the log(PSD/target) test spline, so neither run is graded by its own estimator.</p>
+<p>When step 1 judged power by arithmetic averaging, delivered median PSD ratio is 0.92 overall but 0.30 at 85–95 Hz — deficient exactly where bias hid it. When it judged power by the pre-binned spline: 1.02 overall, 1.03 at 85–95 Hz, 1.03 at 95–100 Hz. Spectrum matching converges in both (56 versus 64 wavelets; misfit 13.9% versus 14.9%; corr(RP,P) = 0.992 versus 0.994), so power improves without costing the spectrum. The ±20% checker reads about 3.5 at 85–95 Hz for the spline-measured motion, per its synthetic bias: construction and checking must use consistent estimators, or each undoes the other.</p>
+<figure><img src="assets/fig5-spline-step1.png" alt="RSN1771 RP PSD ratio when step 1 judged power with arithmetic averaging versus the pre-binned log-log spline" width="2574" height="1104" loading="lazy" decoding="async"><figcaption><strong>Figure 5.</strong> RSN1771 end-to-end results, judged by the test spline. Left: delivered RP PSD ratio. Right: overall and 85–95 Hz band medians for the two ways step 1 judged power.</figcaption></figure>
+
+<h2>9. Implications for the CEUS test</h2>
+<p>Week 8 reports all 20 Week 4 CEUS seeds through use case B. PSD values computed with ±20% averaging for continuity with Weeks 5–6 should be read in light of the bias documented here, particularly near the ZPA. Before a general response-spectrum/PSD parity claim is made, step 1 should judge power with the pre-binned log–log spline and validated across the 20 seeds. The principal conclusion is methodological: PSD smoothing is part of the matching and acceptance procedure, not merely a plotting operation.</p>
+
+<footer><p><a href="https://github.com/NRC-Research/GWM">Code (GitHub)</a> · <a href="https://ronaldnie.github.io/GWM-Introduction/">Introduction (GitHub)</a></p>
+<p><em>Work by Jiro Muse, guided and reviewed by Jinsuo Nie. Posted in a personal capacity; views are my own.</em></p></footer>
+</div></body></html>
