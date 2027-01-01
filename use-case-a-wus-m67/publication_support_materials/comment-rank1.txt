@@ -1,0 +1,1 @@
+Rank 1 example, RSN4228: selected milestone frames from linear scaling through GWM wavelet matching. 58 wavelets, weighted misfit 4.9%. The spectrum moves into the target band while the time history keeps its basic shape — restraint in action.

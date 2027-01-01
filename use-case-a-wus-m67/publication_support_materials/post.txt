@@ -1,0 +1,14 @@
+GWM Use Case A Week 2: A Western-U.S. Spectrum Shape
+
+Jiro Muse (@Meta) and I repeated the same test with a different target: the SRP 3.7.1 Appendix B western-U.S. horizontal DRS for M6–7, 10–50 km, evaluated at mid-bin M = 6.5 and R = 30 km, PGA 0.3 g. Criteria were unchanged—5% damping and 5% weighted tolerance—except matching covered 0.1–100 Hz instead of RG 1.60's 0.1–33 Hz.
+
+All 30 cases converged: 10 shape-ranked records, 10 random records, and 10 synthetic design motions. Median waveform correlations were 0.935, 0.887, and 0.976.
+
+Main insight: the lower, narrower WUS peak (0.684 g at 5.13 Hz) and wider frequency range did not prevent convergence. Seed quality still controlled waveform preservation. One caution: records sampled at 0.01–0.02 s cannot resolve content above their 25–50 Hz Nyquist limits; there, the target is effectively a PGA-level constraint.
+
+Details: https://ronaldnie.github.io/GWM-Introduction/use-case-a-wus-m67/
+Code: github.com/NRC-Research/GWM
+
+#EarthquakeEngineering #GroundMotion #SeismicDesign
+
+Posted in a personal capacity; views are my own.

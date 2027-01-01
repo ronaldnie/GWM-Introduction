@@ -1,0 +1,18 @@
+GWM Use Case A Week 3: A Central/Eastern-U.S. Spectrum Shape
+⠀
+Jiro Muse (@Meta) and I repeated the Week 2 test with the equivalent central/eastern-U.S. target: the SRP 3.7.1 Appendix B CEUS horizontal DRS for M6–7, 10–50 km, evaluated at mid-bin M = 6.5 and R = 30 km, PGA 0.3 g. Criteria were unchanged—5% damping, 5% weighted tolerance, and matching over 0.1–100 Hz.
+⠀
+26 of 30 cases converged (8/10 shape-ranked records, 8/10 random records, 10/10 synthetic design motions). Median waveform correlations were 0.875, 0.772, and 0.991.
+⠀
+Main insight: the CEUS peak shifts to about 30 Hz (0.713 g), versus 5.13 Hz for the Week 2 WUS shape; the library also has no close CEUS shape (best log-RMS 0.298 versus 0.144 for WUS), and four record cases reached the 2,000-wavelet cap without converging. Seed quality and sampling still controlled waveform preservation. One caution: records sampled at 0.0066–0.02 s cannot resolve content above their 25–76 Hz Nyquist limits; agreement there is not resolved physical content.
+⠀
+The failed seeds are pulse-like: linear scaling cannot change their spectral shape, leaving GWM wavelets to do all the reshaping. Use case B should give them a better start—step 1 assigns a target-compatible Fourier amplitude spectrum, making the seed more suitable before step 2 GWM matching. These four cases are a defined future test. We are also seeking CEUS seeds to add to the library and will rerun this target as Week 4 for a direct comparison of seed characteristics.
+⠀
+Four cases did not converge. Week 4 improves seed selection; on February 24, Week 10 will examine three robustness techniques: a Nyquist-frequency matching cap, correction strength γ = 0.80, and selective low-frequency FAS pre-conditioning. A wavelet above Nyquist can alias into a same-sign low-frequency pulse, so agreement above Nyquist should not be read as resolved physical content.
+⠀
+Details: https://ronaldnie.github.io/GWM-Introduction/use-case-a-ceus-m67/
+Code: github.com/NRC-Research/GWM
+⠀
+#EarthquakeEngineering #GroundMotion #SeismicDesign
+⠀
+Posted in a personal capacity; views are my own.

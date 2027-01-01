@@ -1,0 +1,18 @@
+Greedy Wavelet Method (GWM) Week 7: Power Spectral Density (PSD) Smoothing — A Cubic Spline in Log–Log Space
+
+Week 6 found the strong-motion window. This week Jiro Muse (@Meta) and I ask the next measurement question: how do we estimate the power spectral density (PSD) inside that window without inventing power?
+
+Preparing the central and eastern United States (CEUS) test defined in Week 4 (record sequence number (RSN) 1771, the seed spectrum-only matching could not converge), the delivered motion showed a PSD hump above 80 Hz — about 2.0–2.3× target — exactly where the target PSD falls by a factor of about 19. That is not physics. It is the industry-standard ±20% arithmetic frequency averaging: on a PSD falling as roughly f^-13.3, the band average is dominated by its low-frequency edge. On a synthetic control whose PSD equals the target exactly, arithmetic averaging still reads 3.18× at 85–95 Hz and 5.34× at 95–100 Hz. Time-window tapers and other windows were used as tests; none removes the hump, because it is made in the frequency-domain averaging.
+
+The fix: smooth in log–log space, where the PSD trend is nearly straight and the noise is nearly homoscedastic (equal-variance). A cubic smoothing spline of log PSD versus log frequency reads 1.01/1.00 on the synthetic control, and on RSN1771 it reverses the finding — no excess near the zero-period acceleration (ZPA), but genuine deficiency, about 0.29/0.18 of target, because step 1 had been chasing a hump the estimator kept regenerating. For use inside step 1, neighboring raw ordinates are first averaged into small adaptive bins — calming the noisy readings — and the spline is fitted to the bin averages; the page follows RSN1771 through each intermediate result. Calibration caveats (log-periodogram bias correction, fixed smoothing parameter, multi-seed validation still needed) are stated on the page, like the strong-motion-duration estimator last week.
+
+Computation is not the obstacle: for RSN1771's 1,312 ordinates, the pre-binned spline takes 2.15 ms per estimate versus 0.09 ms for arithmetic averaging — about 23×, but only 2.05 ms more.
+
+Next week: the full CEUS test, read through this estimator.
+
+Details (GitHub): https://ronaldnie.github.io/GWM-Introduction/psd-smoothing-w7/
+Code (GitHub): github.com/NRC-Research/GWM
+
+#GWM #RPP #ResponsePowerParity #EarthquakeEngineering #GroundMotion #SeismicDesign
+
+Posted in a personal capacity; views are my own.

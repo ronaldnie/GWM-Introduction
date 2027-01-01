@@ -1,0 +1,20 @@
+Greedy Wavelet Method (GWM) Use Case B Week 8: Repurposing CEUS Records for Design
+⠀
+A design response spectrum represents many earthquake scenarios; a recorded motion is one specific scenario. Jiro Muse (@Meta) and I ran all twenty Week 4 central and eastern United States (CEUS) seeds through use case B: step 1 repurposes the record for design — keeping phase and timing, correcting power by frequency, and spreading the energy in time only when the strong motion is too short — then GWM matches the spectrum.
+⠀
+Main results:
+⠀
+• Spectrum converged 20/20, including Rivière-du-Loup record sequence number (RSN) 1771, which failed under spectrum-only matching in Week 4.
+• Power: checked first on each motion's strong-motion duration (SMD) window with Week 7 spline power spectral density (PSD) smoothing, all 20 meet our practical parity rule (median PSD/target 0.90–1.10, at most 5% of bins below the 70% floor, assessment duration at least 6 s) — 19 on the SMD window itself.
+• Shaping case: Greenbrier RSN6934 had only 1.6 s of strong motion. Spread inside step 1, it ends at SMD 7.5 s, median PSD 1.07× target, no bins below the floor. Only 3 of 20 seeds needed shaping.
+• The special case, shown in full: Random 9's SMD window averages in a long, weak tail and reads weaker, and its steepest 6-second core is excessive (about 1.51× target). Scanning allowed assessment durations from 6 s upward, an intermediate 15.5-second window meets parity: median 1.09×, 4.7% of bins below the floor.
+• Why two steps work: corr(RP,P) median 0.99, where RP is the final motion — GWM step 2 refines with restraint, decoupling the PSD criterion from the spectrum criterion.
+⠀
+Step 1 is under research for refinement — not a finished procedure. Next week, Week 9 will release the current state of the technical details in one place; that current state may be enhanced in the future.
+⠀
+Details (GitHub): https://ronaldnie.github.io/GWM-Introduction/use-case-b-ceus-w8/
+Code (GitHub): github.com/NRC-Research/GWM
+⠀
+#GWM #RPP #ResponsePowerParity #EarthquakeEngineering #GroundMotion #SeismicDesign
+⠀
+Posted in a personal capacity; views are my own.

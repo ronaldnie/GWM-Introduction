@@ -1,0 +1,16 @@
+GWM Use Case A Week 4: CEUS Seeds, Same Spectrum
+⠀
+Jiro Muse (@Meta) and I reran the Week 3 CEUS test with central/eastern-U.S. record seeds: same SRP 3.7.1 Appendix B CEUS target (M6–7, 10–50 km, mid-bin M = 6.5, R = 30 km, PGA 0.3 g), same criteria (5% damping, 5% weighted tolerance, 0.1–100 Hz), and the same ten synthetic design motions as a control. Only the record seeds changed: 28 CEUS records, ranked-10 plus random-10, at most two records per event.
+⠀
+29 of 30 cases converged (10/10 ranked, 9/10 random, 10/10 design control), versus 26 of 30 in Week 3. Median waveform correlations improved to 0.905 (ranked) and 0.835 (random), from 0.875 and 0.772.
+⠀
+Main insight: seed representativeness mattered more than shape proximity alone—the CEUS pool's best shapes are not closer to the target than Week 3's library best, yet every ranked case converged. Honest costs: large scale factors (median ×15 ranked, up to ×144), 8 of 20 seeds from induced events, and no record resolving the full band to 100 Hz. The one failure, the pool's weakest shape, is shown as computed and remains a defined test for use case B.
+⠀
+Better CEUS seed selection helped. On February 24, Week 10 will examine three further robustness techniques: a Nyquist-frequency matching cap, correction strength γ = 0.80, and selective low-frequency FAS pre-conditioning.
+⠀
+Details: https://ronaldnie.github.io/GWM-Introduction/use-case-a-ceus-m67-w4/
+Code: github.com/NRC-Research/GWM
+⠀
+#EarthquakeEngineering #GroundMotion #SeismicDesign
+⠀
+Posted in a personal capacity; views are my own.

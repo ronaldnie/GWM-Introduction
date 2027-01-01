@@ -1,0 +1,16 @@
+Greedy Wavelet Method (GWM) Use Case B Week 9: Technical Bases (Work in Progress)
+⠀
+Weeks 5–8 introduced use case B, the strong-motion window, power spectral density (PSD) smoothing, and a twenty-seed central and eastern United States (CEUS) test. This week is a standalone technical note releasing the current state of the technical details in one place — all equations, from spectral-acceleration (SA) scaling and T_eff through alpha(f), envelope shaping, and the checker, so the procedure can be implemented without reading earlier weeks. It is a work in progress: that current state may be enhanced in the future.
+⠀
+The basis in one sentence: a design spectrum represents many earthquake scenarios; a recorded motion is one specific scenario. So step 1 repurposes the record for design — power made conforming by frequency, energy spread in time only when strong motion is shorter than 6 s, phase and timing kept — then GWM matches the spectrum in step 2. Its restraint — corr(RP,P) median 0.99 in Week 8, power changed only modestly — largely decouples the PSD criterion (step 1) from the spectrum criterion (step 2).
+⠀
+Examples are reused from previous weeks: RSN292, deficiency supplied and excess removed (Week 5); Greenbrier RSN6934, 1.6 s of strong motion spread to 7.5 s inside step 1 (Week 8); RSN6, a disclosed learned second try correcting level, not shape (Week 5); and Random 9, the long-tail special case where the assessment window decides the answer (Week 8: parity on an intermediate 15.5 s window, 20/20 overall). For Random 9 we also show a simple grow-the-core search — fix the steepest 6 s start, grow the end in 0.5 s steps — reaching practical parity at 16–18 s; whether that simpler form becomes the declared fallback is a future-enhancement decision.
+⠀
+Step 1 remains under research for refinement — not a finished procedure. This is the current state of the technical details; it may be enhanced in the future.
+⠀
+Details (GitHub): https://ronaldnie.github.io/GWM-Introduction/use-case-b-technical-bases-w9/
+Code (GitHub): github.com/NRC-Research/GWM
+⠀
+#GWM #RPP #ResponsePowerParity #EarthquakeEngineering #GroundMotion #SeismicDesign
+⠀
+Posted in a personal capacity; views are my own.

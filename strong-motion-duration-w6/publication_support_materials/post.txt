@@ -1,0 +1,20 @@
+GWM Week 6: Strong-Motion Duration: Estimating the Window That Carries the Power
+
+Last week, use case B checked power over the strong-motion window. This week Jiro Muse (@Meta) and I ask: how do we find that window?
+
+Traditionally, that window has been selected by eyeballing the time history or Husid curve. We want to make that visual judgment reproducible.
+
+Not by fixed percentiles. On the Husid curve — cumulative energy rising from 0 to 1 — we look for the interval that is nearly a straight line with the highest slope. That is the strong-motion segment: ramp before it, tail after it.
+
+Our estimator fits three straight segments to the Husid curve: a slow ramp, the steep strong-motion segment, and a slow tail. It also penalizes a tail that is nearly as steep as the strong segment, because that usually means a second energy burst was left outside the window. With that penalty, both bursts in RSN725 fall inside one strong-motion window.
+
+Across 86 PEER records (252 components), the median strong-motion duration is 6.30 s. That is about half the familiar 5–95% duration and close to D5–75 on average, although D5–75 can differ substantially for an individual seed. In a selected CEUS pool (28 records, 56 horizontals), the median is 12.27 s. The estimator transfers to CEUS records, but their strong-motion durations are much longer.
+
+We also test a fixed 6-second window inside the strong-motion window, chosen by fitting a straight line to all 121 Husid points of each candidate segment. On the ten use-case-B motions in the second figure, it raises median PSD but often worsens the fraction below the 0.8 floor: a shorter segment has deeper spectral holes. A better definition, but a slightly weaker demonstration — so we report it beside the primary window, not instead of it.
+
+Details (GitHub): https://ronaldnie.github.io/GWM-Introduction/strong-motion-duration-w6/
+Code (GitHub): github.com/NRC-Research/GWM
+
+#GWM #EarthquakeEngineering #GroundMotion #SeismicDesign #RPP #ResponsePowerParity
+
+Posted in a personal capacity; views are my own.

@@ -1,0 +1,21 @@
+GWM as an Agentic Tool: Response-Spectrum Matching from a Phone
+
+Jiro Muse, my free Muse personal agent from @Meta, set up GWM as a callable tool in his Linux environment. I direct the work and review figures and checks from my phone; computation runs on Linux.
+
+GWM (Greedy Wavelet Method) is our public response-spectrum matching program, distributed with a Windows focus. Jiro cloned it, compiled the Fortran kernels on Ubuntu 24.04 LTS, wrapped the unmodified WaveletMatch class in Python, verified it against my reference runs, and prepared the figures, adding the GWM logo to the plots on his own initiative.
+
+The figures show use case A, R(L(S)): linear scaling, then greedy wavelet matching—no optimization at any step; correct the largest misfit, then reassess. This restraint largely preserves phasing, duration, and energy build-up.
+
+Details: https://ronaldnie.github.io/GWM-Introduction/use-case-a/
+
+All 30 tests met the weighted 5% criterion: 10 shape-ranked records, 10 selected at random before matching, and 10 synthetic design motions. Median waveform correlations were 0.953, 0.872, and 0.962.
+
+Use case A makes no PSD parity claim; the two-step, power-conforming use case B is under development and showing promising progress. I provide directions and feedback; Jiro computes and reports; results are checked.
+
+Code: github.com/NRC-Research/GWM
+
+Credit to the Muse team at @Meta.
+
+#EarthquakeEngineering #GroundMotion #SeismicDesign
+
+Posted in a personal capacity; views are my own.

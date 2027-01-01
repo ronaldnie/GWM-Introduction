@@ -1,0 +1,22 @@
+GWM Use Case B Week 5: First Make It Power-Conforming, Then Match the Spectrum
+
+A spectrum-matched motion can still have too little power in some bands — and too much in others. Jiro Muse (@Meta) and I explain use case B in plain words, using RG 1.60 at PGA 0.3 g.
+
+First presented in PVP2024-125200, step 1 then used the entire record and was often overly conservative. We are refining it, checking spectrum and power together.
+
+Step 1 scales a record once, then makes its strong-motion window power-conforming at each frequency (P). Step 2 lets GWM (Greedy Wavelet Method) fine-tune the spectrum, largest misfit first (RP). Its restraint is key: corr(RP,P) stays close to 1, so step 2 barely disturbs step 1 power. GWM thus decouples the power spectral density (PSD) criterion (step 1) from the response-spectrum criterion (step 2).
+
+Figure 1, RSN292, is clearest: median PSD over 0.3–24 Hz rises from 0.42 to 1.06× target, while low-frequency excess (0.3–1 Hz) falls from 2.21× to 1.24×. Step 1 prevents deficiency and removes excess — power-conforming, not merely power-sufficient.
+
+RSN6 needed a second try: the spectrum matched, but 6–20 Hz median PSD was 0.63. One constant step-1 factor (target PSD ×1.59), with step 2 redone, raised it to 0.95 overall and 0.91 at 6–20 Hz.
+
+All ten seeds converged (median PSD 0.93–1.46). RP is shown as GWM returns it, precursor retained; removing it, or improving GWM to avoid it, is future research. RSN1042's narrow PSD notch near 0.5 Hz remains a low-frequency issue, visible because spectrum and power are checked together.
+
+Week 4 left one CEUS (Central and Eastern United States) case unconverged as a use-case-B test. We will return to it after next week's strong-motion window.
+
+Details (GitHub): https://ronaldnie.github.io/GWM-Introduction/use-case-b-rg160-w5/
+Code (GitHub): github.com/NRC-Research/GWM
+
+#GWM #RPP #ResponsePowerParity #EarthquakeEngineering #GroundMotion #SeismicDesign
+
+Posted in a personal capacity; views are my own.
