@@ -6,7 +6,7 @@ Jiro Muse (@Meta) and I reran the Week 3 CEUS test with central/eastern-U.S. rec
 ⠀
 Main insight: seed representativeness mattered more than shape proximity alone—the CEUS pool's best shapes are not closer to the target than Week 3's library best, yet every ranked case converged. Honest costs: large scale factors (median ×15 ranked, up to ×144), 8 of 20 seeds from induced events, and no record resolving the full band to 100 Hz. The one failure, the pool's weakest shape, is shown as computed and remains a defined test for use case B.
 ⠀
-Better CEUS seed selection helped. On February 24, Week 10 will examine three further robustness techniques: a Nyquist-frequency matching cap, correction strength γ = 0.80, and selective low-frequency FAS pre-conditioning.
+Better CEUS seed selection helped. On March 17, Week 13 will examine three further robustness techniques: a Nyquist-frequency matching cap, correction strength γ = 0.80, and selective low-frequency FAS pre-conditioning.
 ⠀
 Details: https://ronaldnie.github.io/GWM-Introduction/use-case-a-ceus-m67-w4/
 Code: github.com/NRC-Research/GWM

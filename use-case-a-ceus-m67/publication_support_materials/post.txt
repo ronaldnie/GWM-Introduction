@@ -8,7 +8,7 @@ Main insight: the CEUS peak shifts to about 30 Hz (0.713 g), versus 5.13 Hz for 
 ⠀
 The failed seeds are pulse-like: linear scaling cannot change their spectral shape, leaving GWM wavelets to do all the reshaping. Use case B should give them a better start—step 1 assigns a target-compatible Fourier amplitude spectrum, making the seed more suitable before step 2 GWM matching. These four cases are a defined future test. We are also seeking CEUS seeds to add to the library and will rerun this target as Week 4 for a direct comparison of seed characteristics.
 ⠀
-Four cases did not converge. Week 4 improves seed selection; on February 24, Week 10 will examine three robustness techniques: a Nyquist-frequency matching cap, correction strength γ = 0.80, and selective low-frequency FAS pre-conditioning. A wavelet above Nyquist can alias into a same-sign low-frequency pulse, so agreement above Nyquist should not be read as resolved physical content.
+Four cases did not converge. Week 4 improves seed selection; on March 17, Week 13 will examine three robustness techniques: a Nyquist-frequency matching cap, correction strength γ = 0.80, and selective low-frequency FAS pre-conditioning. A wavelet above Nyquist can alias into a same-sign low-frequency pulse, so agreement above Nyquist should not be read as resolved physical content.
 ⠀
 Details: https://ronaldnie.github.io/GWM-Introduction/use-case-a-ceus-m67/
 Code: github.com/NRC-Research/GWM
